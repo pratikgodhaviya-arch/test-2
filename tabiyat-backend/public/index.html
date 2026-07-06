@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabiyat — Medicines, Lab Tests &amp; Doctor Consults</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0F6E5C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tabiyat">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="description" content="Order medicines, book lab tests, and consult doctors online — with live order tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0F6E5C;
+  --primary-dark:#0B5446;
+  --primary-light:#15876F;
+  --accent:#E8A33D;
+  --accent-dark:#C97F1F;
+  --bg:#FAF8F3;
+  --surface:#FFFFFF;
+  --mint:#EAF4F0;
+  --text:#1B2421;
+  --muted:#5C6B66;
+  --border:#E1DFD6;
+  --rx:#C84B31;
+  --rx-bg:#FBEAE6;
+  --success:#2E8B57;
+  --success-bg:#E7F4EC;
+  --font-display:'Fraunces',serif;
+  --font-body:'Manrope',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(27,36,33,0.06);
+  --shadow-lift:0 10px 30px rgba(27,36,33,0.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:64px;
+}
+img,svg{display:block;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+.hidden{display:none !important;}
+::selection{background:var(--accent);color:#1B2421;}
+
+/* ---------- Perforation signature element ---------- */
+.perf-strip{
+  height:11px;
+  background-image:radial-gradient(circle at 7px 0px, var(--bg) 4.5px, var(--primary) 5px);
+  background-size:16px 11px;
+  background-repeat:repeat-x;
+  background-color:var(--primary);
+}
+.perf-strip.accent{
+  background-image:radial-gradient(circle at 7px 0px, var(--bg) 4.5px, var(--accent) 5px);
+  background-color:var(--accent);
+}
+.tear-line{
+  height:7px;
+  background-image:radial-gradient(circle, var(--border) 1.6px, transparent 1.8px);
+  background-size:14px 7px;
+  background-repeat:repeat-x;
+  background-position:center;
+  margin:0;
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  background:var(--primary-dark);
+  color:#fff;
+  font-size:12.5px;
+  padding:6px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  letter-spacing:.2px;
+}
+.topbar span.tag{opacity:.85;}
+
+header.main-header{
+  background:var(--surface);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.header-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:14px 20px 12px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.logo{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:30px;
+  color:var(--primary);
+  display:flex;
+  align-items:baseline;
+  gap:2px;
+  white-space:nowrap;
+}
+.logo .dot{color:var(--accent);}
+.location-pick{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:8px 14px;
+  white-space:nowrap;
+  cursor:pointer;
+  background:var(--mint);
+}
+.location-pick b{color:var(--text);font-weight:700;}
+.search-wrap{
+  flex:1;
+  position:relative;
+  display:flex;
+}
+.search-wrap input{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:24px;
+  padding:11px 18px 11px 42px;
+  font-size:14.5px;
+  background:var(--mint);
+  color:var(--text);
+  outline:none;
+  transition:border-color .15s;
+}
+.search-wrap input:focus{border-color:var(--primary);}
+.search-wrap .icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.6;}
+.header-actions{display:flex;align-items:center;gap:18px;}
+.header-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  font-size:11.5px;
+  color:var(--text);
+  font-weight:600;
+  background:none;
+  border:none;
+  position:relative;
+  padding:2px 4px;
+}
+.header-btn .ic{font-size:20px;}
+.cart-badge{
+  position:absolute;
+  top:-4px;
+  right:-8px;
+  background:var(--rx);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  border-radius:10px;
+  min-width:17px;
+  height:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+}
+
+nav.main-nav{
+  background:var(--primary);
+  overflow-x:auto;
+}
+.nav-inner{
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  padding:0 16px;
+}
+.nav-tab{
+  background:none;
+  border:none;
+  color:rgba(255,255,255,.82);
+  font-weight:600;
+  font-size:14px;
+  padding:13px 16px;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+}
+.nav-tab.active{color:#fff;border-bottom-color:var(--accent);}
+
+main{max-width:1180px;margin:0 auto;padding:0 20px 40px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* ---------- Hero ---------- */
+.hero{
+  margin-top:20px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(120deg,var(--primary) 0%,var(--primary-light) 100%);
+  color:#fff;
+  min-height:230px;
+  perspective:900px;
+}
+.hero-3d-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.hero-3d-grid{
+  position:absolute;
+  left:-20%;right:-20%;bottom:-30%;height:180%;
+  background-image:
+    linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px);
+  background-size:44px 44px;
+  transform:rotateX(62deg) translateZ(-40px);
+  transform-origin:bottom;
+  animation:heroGridDrift 14s linear infinite;
+  opacity:.55;
+}
+@keyframes heroGridDrift{ from{ background-position:0 0; } to{ background-position:0 176px; } }
+.hero-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(18px);
+  opacity:.5;
+  will-change:transform;
+}
+.hero-orb.o1{width:220px;height:220px;left:-40px;top:-50px;background:radial-gradient(circle at 35% 35%, var(--accent), transparent 70%);animation:heroOrbFloat1 11s ease-in-out infinite;}
+.hero-orb.o2{width:160px;height:160px;right:10%;top:20px;background:radial-gradient(circle at 40% 40%, #ffffff, transparent 70%);opacity:.25;animation:heroOrbFloat2 9s ease-in-out infinite;}
+.hero-orb.o3{width:260px;height:260px;right:-70px;bottom:-90px;background:radial-gradient(circle at 40% 40%, var(--primary-light), transparent 70%);opacity:.6;animation:heroOrbFloat3 13s ease-in-out infinite;}
+.hero-orb.o4{width:120px;height:120px;left:30%;bottom:-40px;background:radial-gradient(circle at 40% 40%, var(--accent), transparent 70%);opacity:.35;animation:heroOrbFloat1 8s ease-in-out infinite reverse;}
+@keyframes heroOrbFloat1{
+  0%,100%{ transform:translate3d(0,0,0) rotate3d(1,1,0,0deg) scale(1); }
+  50%{ transform:translate3d(18px,-14px,40px) rotate3d(1,1,0,20deg) scale(1.12); }
+}
+@keyframes heroOrbFloat2{
+  0%,100%{ transform:translate3d(0,0,0) scale(1); }
+  50%{ transform:translate3d(-22px,16px,30px) scale(1.2); }
+}
+@keyframes heroOrbFloat3{
+  0%,100%{ transform:translate3d(0,0,0) rotate3d(0,1,1,0deg) scale(1); }
+  50%{ transform:translate3d(-16px,-20px,50px) rotate3d(0,1,1,25deg) scale(1.1); }
+}
+.hero-slide{position:relative;z-index:1;display:none;padding:38px 42px;min-height:230px;align-items:center;justify-content:space-between;gap:24px;}
+.hero-slide.active{display:flex;}
+.hero-text h1{font-family:var(--font-display);font-size:32px;line-height:1.15;margin:0 0 10px;font-weight:700;}
+.hero-text p{margin:0 0 16px;font-size:14.5px;opacity:.92;max-width:420px;}
+.hero-text .cta{
+  background:var(--accent);
+  color:#21160a;
+  border:none;
+  border-radius:24px;
+  padding:11px 22px;
+  font-weight:700;
+  font-size:14px;
+}
+.hero-emoji{font-size:84px;opacity:.95;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18));position:relative;z-index:1;animation:heroEmojiBob 4.5s ease-in-out infinite;}
+@keyframes heroEmojiBob{ 0%,100%{ transform:translateY(0) rotate3d(0,1,0,0deg); } 50%{ transform:translateY(-10px) rotate3d(0,1,0,12deg); } }
+.hero-dots{position:absolute;bottom:14px;left:42px;display:flex;gap:6px;z-index:2;}
+.hero-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;}
+.hero-dots span.active{background:#fff;}
+@media (prefers-reduced-motion: reduce){
+  .hero-3d-grid,.hero-orb,.hero-emoji{ animation:none; }
+}
+
+/* ---------- Quick actions ---------- */
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+  margin:24px 0 8px;
+}
+.quick-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 10px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--text);
+  box-shadow:var(--shadow);
+}
+.quick-card .ic{font-size:28px;}
+.quick-card:hover{border-color:var(--primary);}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin:34px 0 14px;
+}
+.section-head h2{font-family:var(--font-display);font-size:22px;margin:0;font-weight:700;}
+.section-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px;}
+.see-all{font-size:13px;font-weight:700;color:var(--primary);background:none;border:none;}
+
+/* ---------- Category chips ---------- */
+.chip-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
+.chip{
+  flex:0 0 auto;
+  background:var(--mint);
+  border:1px solid transparent;
+  border-radius:20px;
+  padding:9px 16px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--primary-dark);
+}
+.chip.active{background:var(--primary);color:#fff;}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.med-emoji{font-size:38px;text-align:center;padding:14px 0 4px;background:var(--mint);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:8px;letter-spacing:.2px;}
+.tag.rx{background:var(--rx-bg);color:var(--rx);}
+.tag.otc{background:var(--success-bg);color:var(--success);}
+.tag.off{background:#FFF3DD;color:var(--accent-dark);}
+.med-name{font-weight:700;font-size:14.5px;line-height:1.3;}
+.med-meta{font-size:12px;color:var(--muted);}
+.price-row{display:flex;align-items:baseline;gap:7px;margin-top:2px;}
+.price-row .now{font-family:var(--font-mono);font-weight:600;font-size:15.5px;}
+.price-row .mrp{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);text-decoration:line-through;}
+.sub-link{font-size:11.5px;color:var(--primary);font-weight:700;background:none;border:none;text-align:left;padding:0;margin-top:2px;}
+.card-foot{padding:0 14px 14px;}
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+  font-size:13.5px;
+  width:100%;
+}
+.btn.primary{background:var(--primary);color:#fff;}
+.btn.primary:hover{background:var(--primary-dark);}
+.btn.outline{background:#fff;border:1.5px solid var(--primary);color:var(--primary);}
+.btn.accent{background:var(--accent);color:#21160a;}
+.btn.ghost{background:var(--mint);color:var(--primary-dark);}
+.btn.danger{background:var(--rx);color:#fff;}
+.btn.sm{padding:7px 10px;font-size:12px;width:auto;}
+.qty-stepper{display:flex;align-items:center;border:1.5px solid var(--primary);border-radius:10px;overflow:hidden;}
+.qty-stepper button{background:var(--mint);border:none;width:32px;height:36px;font-size:16px;font-weight:700;color:var(--primary);}
+.qty-stepper span{flex:1;text-align:center;font-weight:700;font-family:var(--font-mono);}
+
+/* ---------- Lab test card ---------- */
+.lab-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden;}
+.lab-card .lc-body{padding:16px;}
+.lab-card h3{margin:0 0 4px;font-size:15.5px;font-family:var(--font-display);font-weight:700;}
+.lab-card .params{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.lab-feats{display:flex;gap:10px;font-size:11px;color:var(--primary-dark);margin-bottom:10px;flex-wrap:wrap;}
+.lab-feats span{background:var(--mint);padding:4px 8px;border-radius:8px;font-weight:600;}
+
+/* ---------- Doctor card ---------- */
+.doc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;gap:14px;}
+.doc-avatar{width:56px;height:56px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto;}
+.doc-info{flex:1;}
+.doc-info h3{margin:0 0 2px;font-size:15px;font-family:var(--font-display);}
+.doc-info .spec{font-size:12.5px;color:var(--primary-dark);font-weight:600;}
+.doc-info .meta{font-size:12px;color:var(--muted);margin-top:3px;}
+.doc-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+.rating-pill{background:var(--success-bg);color:var(--success);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;}
+.avail-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:5px;}
+
+/* ---------- Modal ---------- */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(20,28,25,.55);
+  display:flex;align-items:center;justify-content:center;
+  z-index:450;padding:20px;
+}
+.modal-box{
+  background:var(--surface);
+  border-radius:18px;
+  max-width:480px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  box-shadow:var(--shadow-lift);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border);}
+.modal-head h3{margin:0;font-family:var(--font-display);font-size:18px;}
+.modal-close{background:none;border:none;font-size:20px;color:var(--muted);}
+.modal-content{padding:20px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px;}
+.field input,.field select,.field textarea{
+  width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.upload-box{
+  border:2px dashed var(--border);border-radius:14px;padding:26px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;background:var(--mint);
+}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.slot{border:1.5px solid var(--border);border-radius:10px;padding:9px 4px;text-align:center;font-size:12.5px;font-weight:600;background:#fff;}
+.slot.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.wallet-checkout-row{background:var(--mint);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+.check-toggle-label{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;cursor:pointer;}
+.check-toggle-label input{width:17px;height:17px;flex:0 0 auto;}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:80px;right:24px;background:var(--primary-dark);color:#fff;
+  padding:13px 20px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lift);
+  z-index:420;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(10px);transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* ---------- Cart page ---------- */
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:20px;}
+.cart-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;align-items:center;}
+.cart-item .ci-emoji{font-size:30px;background:var(--mint);border-radius:10px;padding:10px;}
+.cart-item .ci-info{flex:1;}
+.cart-item .ci-info b{font-size:14px;}
+.cart-item .ci-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.summary-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:sticky;top:90px;}
+.summary-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:10px;color:var(--muted);}
+.summary-row.total{color:var(--text);font-weight:800;font-size:16px;border-top:1px dashed var(--border);padding-top:12px;margin-top:6px;}
+.coupon-box{display:flex;gap:8px;margin-bottom:16px;}
+.coupon-box input{flex:1;}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);}
+.empty-state .ic{font-size:48px;margin-bottom:10px;}
+
+/* ---------- Orders ---------- */
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.order-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.order-id{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+.status-pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--mint);color:var(--primary-dark);}
+.progress-track{display:flex;align-items:center;margin:16px 0 6px;}
+.progress-step{flex:1;text-align:center;position:relative;font-size:10.5px;color:var(--muted);font-weight:600;}
+.progress-step .pdot{width:11px;height:11px;border-radius:50%;background:var(--border);margin:0 auto 6px;}
+.progress-step.done .pdot{background:var(--primary);}
+.progress-line{position:absolute;top:5px;height:2px;background:var(--border);left:-50%;right:50%;z-index:-1;}
+.progress-step.done .progress-line{background:var(--primary);}
+
+/* ---------- Profile ---------- */
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:20px;}
+.profile-side{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content;}
+.profile-avatar{width:62px;height:62px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin-bottom:10px;}
+.side-link{display:block;padding:10px 8px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.side-link.active{background:var(--mint);color:var(--primary-dark);}
+.wallet-card{background:linear-gradient(120deg,var(--accent),var(--accent-dark));color:#21160a;border-radius:14px;padding:16px;margin-bottom:14px;}
+.wallet-card .amt{font-family:var(--font-mono);font-size:24px;font-weight:700;}
+.addr-card,.fam-card,.rx-row{background:var(--mint);border-radius:12px;padding:13px 14px;margin-bottom:10px;font-size:13px;}
+.plus-banner{background:linear-gradient(120deg,#1B2421,#0F6E5C);color:#fff;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin:24px 0;}
+.plus-banner h3{font-family:var(--font-display);margin:0 0 4px;font-size:18px;}
+.plus-banner p{margin:0;font-size:12.5px;opacity:.85;max-width:420px;}
+
+/* ---------- Articles ---------- */
+.article-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.article-card .a-top{background:var(--mint);font-size:34px;text-align:center;padding:22px 0;}
+.article-card .a-body{padding:14px;}
+.article-card h3{font-size:14.5px;margin:0 0 6px;font-family:var(--font-display);}
+.article-card p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5;}
+
+/* ---------- Offers ---------- */
+.coupon-card{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1.5px dashed var(--accent-dark);border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+.coupon-card .code{font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--primary-dark);}
+.coupon-card .desc{font-size:12.5px;color:var(--muted);margin-top:3px;}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:50;justify-content:space-around;padding:8px 0 10px;}
+.bottom-nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);}
+.bottom-nav button.active{color:var(--primary);}
+.bottom-nav .ic{font-size:19px;}
+
+footer{background:var(--primary-dark);color:rgba(255,255,255,.85);margin-top:50px;padding:36px 20px 24px;}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;font-size:13px;}
+footer h4{color:#fff;font-size:13px;margin:0 0 12px;}
+footer a{display:block;margin-bottom:8px;opacity:.85;}
+.foot-bottom{max-width:1180px;margin:24px auto 0;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;font-size:11.5px;opacity:.7;}
+.trust-badges{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.trust-badges span{background:rgba(255,255,255,.1);padding:5px 10px;border-radius:8px;font-size:11px;}
+
+@media(max-width:980px){
+  .quick-grid{grid-template-columns:repeat(3,1fr);}
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .cart-layout{grid-template-columns:1fr;}
+  .profile-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .location-pick{display:none;}
+  .bottom-nav{display:flex;}
+  body{padding-bottom:70px;}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .header-inner{flex-wrap:wrap;}
+  .logo{font-size:24px;}
+  .hero-slide{padding:26px;}
+  .hero-emoji{display:none;}
+  .hero-text h1{font-size:23px;}
+}
+
+/* ---------------- Live tracking (Zomato-style) ---------------- */
+.tracking-box{max-width:560px;}
+.tracking-map-wrap{
+  background:linear-gradient(135deg,#EAF4F0 0%,#DCEFE8 100%);
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  margin-bottom:16px;
+}
+.tracking-map-wrap svg{display:block;width:100%;height:auto;}
+.tmap-grid line{stroke:rgba(15,110,92,0.08);stroke-width:1;}
+.tmap-route-done{stroke:var(--primary);stroke-width:4;fill:none;stroke-linecap:round;}
+.tmap-route-todo{stroke:var(--border);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:2 7;}
+.tmap-pin-label{font-size:10.5px;font-weight:700;fill:var(--muted);}
+.tmap-marker-group{transition:transform 4s linear;}
+.tmap-agent-emoji{font-size:26px;text-anchor:middle;dominant-baseline:central;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));}
+.tmap-pin-emoji{font-size:20px;text-anchor:middle;dominant-baseline:central;}
+.tmap-pulse{fill:var(--primary);opacity:.18;animation:tmapPulse 1.8s ease-out infinite;}
+@keyframes tmapPulse{0%{r:10;opacity:.35;}100%{r:24;opacity:0;}}
+.tracking-agent-row{display:flex;align-items:center;gap:12px;background:var(--mint);border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+.tracking-agent-avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto;}
+.tracking-agent-info{flex:1;}
+.tracking-agent-info b{font-size:14px;}
+.tracking-agent-info .meta{font-size:11.5px;color:var(--muted);}
+.tracking-eta-row{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+.tracking-eta-row .big{font-family:var(--font-mono);font-weight:700;font-size:26px;color:var(--primary-dark);}
+.tracking-eta-row .sub{font-size:12.5px;color:var(--muted);}
+.tracking-status-line{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+.tracking-progress-bar{height:6px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:4px;}
+.tracking-progress-fill{height:100%;background:var(--primary);transition:width 3.5s linear;}
+.track-live-btn{margin-top:10px;}
+</style>
+
+<style>
+/* ---------------- Video call ---------------- */
+.call-overlay{position:fixed;inset:0;background:#0B1614;z-index:500;display:flex;flex-direction:column;}
+.call-stage{flex:1;position:relative;background:#0B1614;overflow:hidden;}
+.call-remote-video{width:100%;height:100%;object-fit:cover;background:#13201D;}
+.call-local-video{position:absolute;bottom:18px;right:18px;width:130px;height:174px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.25);background:#13201D;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.call-status-banner{position:absolute;top:0;left:0;right:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);color:#fff;}
+.call-status-banner .who{font-weight:700;font-size:15px;}
+.call-status-banner .state{font-size:12.5px;opacity:.85;margin-top:2px;}
+.call-waiting{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;}
+.call-waiting .avatar{width:88px;height:88px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:36px;}
+.call-waiting .pulse-ring{width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,255,255,.3);position:absolute;animation:callPulse 1.8s ease-out infinite;}
+@keyframes callPulse{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.6);opacity:0;}}
+.call-controls{padding:18px;display:flex;justify-content:center;gap:16px;background:#0B1614;}
+.call-btn{width:54px;height:54px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;background:#22332F;color:#fff;}
+.call-btn.off{background:#fff;color:#0B1614;}
+.call-btn.end{background:var(--rx);width:64px;}
+.call-permission-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:30px;gap:10px;}
+</style>
+
+<style>
+/* ---------------- Product detail page ---------------- */
+.pdp-overlay{position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto;}
+.pdp-topbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;align-items:center;gap:14px;}
+.pdp-back{background:var(--mint);border:none;width:36px;height:36px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.pdp-topbar .title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pdp-hero{position:relative;background:var(--mint);padding:46px 20px 30px;text-align:center;}
+.pdp-hero-emoji{font-size:84px;}
+.pdp-badges{position:absolute;left:16px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;}
+.pdp-badge{background:rgba(255,255,255,.95);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.pdp-badge .ic{font-size:13px;}
+.pdp-rating-badge{position:absolute;right:16px;top:16px;background:var(--success-bg);color:var(--success);border-radius:14px;padding:6px 12px;font-size:13px;font-weight:700;text-align:center;}
+.pdp-rating-badge .stars{color:#1a8a4a;}
+.pdp-rating-badge .count{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px;}
+.pdp-body{padding:22px 20px 110px;max-width:640px;margin:0 auto;}
+.pdp-title{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.25;margin:0 0 6px;}
+.pdp-meta-line{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.pdp-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:22px;}
+.pdp-price-row .now{font-family:var(--font-mono);font-size:30px;font-weight:700;}
+.pdp-price-row .mrp{font-family:var(--font-mono);font-size:16px;color:var(--muted);text-decoration:line-through;}
+.pdp-price-row .off{color:var(--success);font-weight:700;font-size:15px;}
+.pdp-variant-section{background:var(--mint);margin:0 -20px 0;padding:22px 20px;}
+.pdp-variant-label{font-size:14px;margin-bottom:12px;}
+.pdp-variant-label b{font-weight:700;}
+.pdp-variant-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.pdp-variant-row:last-child{margin-bottom:0;}
+.pdp-chip{background:#fff;border:1.5px solid var(--border);border-radius:24px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;}
+.pdp-chip.active{background:var(--text);border-color:var(--text);color:#fff;}
+.pdp-delivery-box{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:22px 0;background:var(--surface);font-size:14.5px;}
+.pdp-delivery-box b{font-weight:700;}
+.pdp-section-title{font-weight:700;font-size:15px;margin:24px 0 10px;}
+.pdp-subs-row{display:flex;align-items:center;justify-content:space-between;background:var(--success-bg);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.pdp-subs-row .info b{font-size:13.5px;}
+.pdp-subs-row .info .meta{font-size:11.5px;color:var(--muted);}
+.pdp-stickybar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:6;}
+.pdp-stickybar .pack-label{font-size:13px;color:var(--muted);}
+.pdp-stickybar .btn{width:auto;min-width:160px;padding:13px 28px;font-size:14.5px;}
+@media(max-width:560px){
+  .pdp-hero{padding:36px 16px 26px;}
+  .pdp-hero-emoji{font-size:64px;}
+  .pdp-title{font-size:20px;}
+  .pdp-price-row .now{font-size:25px;}
+}
+</style>
+
+<style>
+/* ---------------- Medicine info section (Uses / How it works / etc.) ---------------- */
+.info-accordion{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.info-accordion-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;font-weight:700;font-size:14px;background:var(--surface);}
+.info-accordion-head .chev{transition:transform .2s;color:var(--muted);}
+.info-accordion.open .info-accordion-head .chev{transform:rotate(180deg);}
+.info-accordion-body{padding:0 16px 16px;font-size:13.5px;color:var(--muted);line-height:1.6;display:none;}
+.info-accordion.open .info-accordion-body{display:block;}
+.info-accordion-body ul{margin:0;padding-left:18px;}
+.info-accordion-body li{margin-bottom:5px;}
+.info-faq-item{margin-bottom:12px;}
+.info-faq-item .q{font-weight:700;color:var(--text);font-size:13.5px;margin-bottom:3px;}
+.info-disclaimer{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--primary-dark);line-height:1.5;margin-top:6px;}
+
+/* ---------------- Reminders ---------------- */
+.reminder-row{display:flex;align-items:center;justify-content:space-between;background:var(--mint);border-radius:12px;padding:13px 15px;margin-bottom:10px;}
+.reminder-row .info b{font-size:13.5px;}
+.reminder-row .info .meta{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.reminder-time-badge{font-family:var(--font-mono);font-weight:700;font-size:15px;background:#fff;border-radius:8px;padding:5px 10px;}
+.reminder-toggle{display:flex;align-items:center;gap:8px;}
+.switch{position:relative;width:40px;height:22px;flex:0 0 auto;}
+.switch input{opacity:0;width:0;height:0;}
+.switch .slider{position:absolute;inset:0;background:var(--border);border-radius:22px;cursor:pointer;transition:.2s;}
+.switch .slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+.switch input:checked + .slider{background:var(--primary);}
+.switch input:checked + .slider:before{transform:translateX(18px);}
+.reminder-alert-toast{position:fixed;bottom:80px;left:20px;right:20px;max-width:400px;margin:0 auto;background:var(--primary-dark);color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:420;display:flex;gap:12px;align-items:flex-start;}
+.reminder-alert-toast .ic{font-size:24px;}
+.reminder-alert-toast .body{flex:1;}
+.reminder-alert-toast .body b{font-size:14px;}
+.reminder-alert-toast .body .meta{font-size:12px;opacity:.85;margin-top:2px;}
+.reminder-alert-toast .dismiss{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="tag">🚚 Free delivery above ₹499 · 🧪 NABL-accredited labs · 👨‍⚕️ Verified doctors</span>
+  <span class="tag">Help &amp; Support</span>
+</div>
+
+<header class="main-header">
+  <div class="header-inner">
+    <div class="logo">Tabiyat<span class="dot">.</span></div>
+    <div class="location-pick" id="locationPick">📍 Deliver to <b>&nbsp;Gondal, 360311</b> ▾</div>
+    <div class="search-wrap">
+      <span class="icon">🔍</span>
+      <input id="globalSearch" placeholder="Search medicines, lab tests, health products...">
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="goPage('profile')"><span class="ic">👤</span><span id="acctLabel">Login</span></button>
+      <button class="header-btn" onclick="goPage('orders')"><span class="ic">📦</span>Orders</button>
+      <button class="header-btn" onclick="goPage('cart')"><span class="ic">🛒</span>Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner" id="navTabs">
+      <button class="nav-tab active" data-page="home">Home</button>
+      <button class="nav-tab" data-page="medicines">Medicines</button>
+      <button class="nav-tab" data-page="labtests">Lab Tests</button>
+      <button class="nav-tab" data-page="doctors">Consult Doctor</button>
+      <button class="nav-tab" data-page="blog">Health Blog</button>
+      <button class="nav-tab" data-page="offers">Offers</button>
+    </div>
+  </nav>
+  <div class="tear-line"></div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section class="page active" id="page-home">
+    <div class="hero" id="heroBox">
+      <div class="hero-3d-bg" aria-hidden="true">
+        <div class="hero-3d-grid"></div>
+        <div class="hero-orb o1"></div>
+        <div class="hero-orb o2"></div>
+        <div class="hero-orb o3"></div>
+        <div class="hero-orb o4"></div>
+      </div>
+      <div class="hero-slide active">
+        <div class="hero-text">
+          <h1>Apni tabiyat ka khayal,<br>ab ek hi jagah.</h1>
+          <p>Genuine medicines, home sample collection for lab tests, and doctor consults in minutes — all verified, all trusted.</p>
+          <button class="cta" onclick="goPage('medicines')">Order Medicines</button>
+        </div>
+        <div class="hero-emoji">💊</div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-text">
+          <h1>Flat 25% off on<br>lab tests at home.</h1>
+          <p>NABL-accredited labs, free home sample pickup, reports in your account within 24 hours.</p>
+          <button class="cta" onclick="goPage('labtests')">Book a Test</button>
+        </div>
+        <div class="hero-emoji">🧪</div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-text">
+          <h1>Talk to a doctor<br>in under 5 minutes.</h1>
+          <p>Video, audio or chat consults across 12+ specialities, with e-prescriptions you can act on instantly.</p>
+          <button class="cta" onclick="goPage('doctors')">Consult Now</button>
+        </div>
+        <div class="hero-emoji">🩺</div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+
+    <div class="quick-grid" id="quickGrid"></div>
+
+    <div class="plus-banner">
+      <div>
+        <h3>Tabiyat Plus membership</h3>
+        <p>Get an extra 5% off every medicine order, free home sample collection and priority doctor slots — for ₹199/year.</p>
+      </div>
+      <button class="btn accent sm" id="plusBtn" onclick="togglePlus()">Join Plus</button>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Shop by category</h2>
+        <div class="sub">Pick a category to browse genuine, licensed medicines</div>
+      </div>
+    </div>
+    <div class="grid" id="catTiles" style="grid-template-columns:repeat(6,1fr);"></div>
+
+    <div class="section-head">
+      <h2>Popular medicines</h2>
+      <button class="see-all" onclick="goPage('medicines')">See all →</button>
+    </div>
+    <div class="grid" id="homeMedGrid"></div>
+
+    <div class="section-head">
+      <h2>Frequently booked lab tests</h2>
+      <button class="see-all" onclick="goPage('labtests')">See all →</button>
+    </div>
+    <div class="grid" id="homeLabGrid"></div>
+
+    <div class="section-head">
+      <h2>Top-rated doctors</h2>
+      <button class="see-all" onclick="goPage('doctors')">See all →</button>
+    </div>
+    <div class="grid" id="homeDocGrid"></div>
+  </section>
+
+  <!-- ============ MEDICINES ============ -->
+  <section class="page" id="page-medicines">
+    <div class="section-head"><h2>Medicines &amp; healthcare products</h2></div>
+    <div class="chip-row" id="medCatChips"></div>
+    <div class="section-head" style="margin-top:18px;">
+      <div class="sub" id="medResultCount" style="font-size:13px;"></div>
+      <button class="see-all" onclick="openUploadRx()">📤 Upload prescription</button>
+    </div>
+    <div class="grid" id="medGrid"></div>
+  </section>
+
+  <!-- ============ LAB TESTS ============ -->
+  <section class="page" id="page-labtests">
+    <div class="section-head">
+      <div>
+        <h2>Book lab tests at home</h2>
+        <div class="sub">Free sample collection · NABL-accredited labs · Digital reports</div>
+      </div>
+    </div>
+    <div class="grid" id="labGrid"></div>
+  </section>
+
+  <!-- ============ DOCTORS ============ -->
+  <section class="page" id="page-doctors">
+    <div class="section-head"><h2>Consult a doctor online</h2></div>
+    <div class="chip-row" id="specChips"></div>
+    <div class="grid" id="docGrid" style="grid-template-columns:repeat(2,1fr);margin-top:16px;"></div>
+  </section>
+
+  <!-- ============ CART ============ -->
+  <section class="page" id="page-cart">
+    <div class="section-head"><h2>Your cart</h2></div>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- ============ ORDERS ============ -->
+  <section class="page" id="page-orders">
+    <div class="section-head"><h2>My orders &amp; appointments</h2></div>
+    <div id="ordersContent"></div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="page" id="page-profile">
+    <div id="profileContent"></div>
+  </section>
+
+  <!-- ============ BLOG ============ -->
+  <section class="page" id="page-blog">
+    <div class="section-head"><h2>Health articles</h2></div>
+    <div class="grid" id="blogGrid"></div>
+  </section>
+
+  <!-- ============ OFFERS ============ -->
+  <section class="page" id="page-offers">
+    <div class="section-head"><h2>Offers &amp; coupons</h2></div>
+    <div id="offersContent"></div>
+  </section>
+
+  <!-- ============ STORE LOCATOR ============ -->
+  <section class="page" id="page-stores">
+    <div class="section-head">
+      <div>
+        <h2>Find a Tabiyat store near you</h2>
+        <div class="sub">Pick up your order in-store, or just visit for advice from our pharmacists</div>
+      </div>
+    </div>
+    <div id="storesContent"></div>
+  </section>
+
+  <!-- ============ GENERIC SAVINGS ============ -->
+  <section class="page" id="page-savings">
+    <div class="section-head">
+      <div>
+        <h2>Save with generic alternatives</h2>
+        <div class="sub">Same salt composition, lower price — sorted by biggest savings first</div>
+      </div>
+    </div>
+    <div id="savingsContent"></div>
+  </section>
+
+</main>
+
+<div class="bottom-nav">
+  <button data-page="home" class="active"><span class="ic">🏠</span>Home</button>
+  <button data-page="medicines"><span class="ic">💊</span>Medicines</button>
+  <button data-page="cart"><span class="ic">🛒</span>Cart</button>
+  <button data-page="orders"><span class="ic">📦</span>Orders</button>
+  <button data-page="profile"><span class="ic">👤</span>Profile</button>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="color:#fff;font-size:24px;">Tabiyat<span class="dot" style="color:var(--accent);">.</span></div>
+      <p style="font-size:12.5px;opacity:.8;margin:10px 0 0;max-width:280px;">India's trusted platform for medicines, lab tests and doctor consultations — licensed pharmacy, genuine products.</p>
+      <div class="trust-badges">
+        <span>✅ Licensed Pharmacy</span>
+        <span>🔒 Secure Payments</span>
+        <span>🧪 NABL Labs</span>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#">About Tabiyat</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div>
+      <h4>For Customers</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h4>Get the app</h4>
+      <a href="#">📱 Android App</a>
+      <a href="#">🍎 iOS App</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Tabiyat Healthcare Pvt. Ltd. · This is a demo prototype interface — no real medicines, payments or medical advice are provided.</div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="callRoot"></div>
+<div id="pdpRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================================================================
+   TABIYAT — demo prototype app logic (client-side only, mock data)
+=================================================================== */
+
+/* ---------------- DATA ---------------- */
+let CATEGORIES = [
+  {id:'pain',name:'Pain Relief',ic:'💊'},
+  {id:'cold',name:'Cold & Fever',ic:'🤒'},
+  {id:'digest',name:'Digestive Care',ic:'🍃'},
+  {id:'diabetes',name:'Diabetes Care',ic:'🩸'},
+  {id:'cardiac',name:'Cardiac Care',ic:'❤️'},
+  {id:'vitamins',name:'Vitamins & Supplements',ic:'🍊'},
+  {id:'skin',name:'Skin Care',ic:'🧴'},
+  {id:'baby',name:'Baby Care',ic:'🍼'},
+  {id:'ayurveda',name:'Ayurveda & Herbal',ic:'🌿'},
+  {id:'devices',name:'Devices & Equipment',ic:'🌡️'},
+  {id:'women',name:"Women's Care",ic:'🌸'},
+  {id:'elder',name:'Elder Care',ic:'🦯'},
+];
+
+let MEDICINES = [
+  {id:'m1',name:'Paracetamol 650mg Tablet',salt:'Paracetamol',brand:'Tabiyat Wellness',pack:'Strip of 15',cat:'pain',mrp:45,price:32,rx:false,sub:[{name:'Paracetamol 650 (Generic)',price:18}]},
+  {id:'m2',name:'Diclofenac Gel 30g',salt:'Diclofenac Diethylamine',brand:'ReliefCare',pack:'1 Tube',cat:'pain',mrp:120,price:96,rx:false},
+  {id:'m3',name:'Cetirizine 10mg Tablet',salt:'Cetirizine HCl',brand:'Tabiyat Wellness',pack:'Strip of 10',cat:'cold',mrp:35,price:24,rx:false,sub:[{name:'Cetirizine 10 (Generic)',price:12}]},
+  {id:'m4',name:'Cough Syrup (Honey & Tulsi) 100ml',salt:'Herbal Expectorant',brand:'AyurNeer',pack:'1 Bottle',cat:'cold',mrp:140,price:118,rx:false},
+  {id:'m5',name:'Azithromycin 500mg Tablet',salt:'Azithromycin',brand:'CurePharma',pack:'Strip of 3',cat:'cold',mrp:95,price:78,rx:true},
+  {id:'m6',name:'ORS Electrolyte Sachet',salt:'Oral Rehydration Salts',brand:'HydraLife',pack:'Pack of 5',cat:'digest',mrp:40,price:34,rx:false},
+  {id:'m7',name:'Pantoprazole 40mg Tablet',salt:'Pantoprazole',brand:'GastroCare',pack:'Strip of 10',cat:'digest',mrp:110,price:88,rx:true},
+  {id:'m8',name:'Probiotic Sachet',salt:'Lactobacillus Blend',brand:'GutWell',pack:'Pack of 10',cat:'digest',mrp:180,price:150,rx:false},
+  {id:'m9',name:'Metformin 500mg Tablet',salt:'Metformin HCl',brand:'GlucoNorm',pack:'Strip of 15',cat:'diabetes',mrp:60,price:46,rx:true,sub:[{name:'Metformin 500 (Generic)',price:22}]},
+  {id:'m10',name:'Glucometer Test Strips (25)',salt:'Blood Glucose Strips',brand:'SugarCheck',pack:'Pack of 25',cat:'diabetes',mrp:450,price:399,rx:false},
+  {id:'m11',name:'Atorvastatin 10mg Tablet',salt:'Atorvastatin',brand:'CardioSafe',pack:'Strip of 10',cat:'cardiac',mrp:130,price:104,rx:true},
+  {id:'m12',name:'Digital Blood Pressure Monitor',salt:'BP Measuring Device',brand:'PulseCheck',pack:'1 Unit',cat:'cardiac',mrp:2199,price:1799,rx:false},
+  {id:'m13',name:'Vitamin D3 60K Sachet',salt:'Cholecalciferol',brand:'SunBoost',pack:'Pack of 4',cat:'vitamins',mrp:130,price:108,rx:false},
+  {id:'m14',name:'Multivitamin Capsules',salt:'Multivitamin & Minerals',brand:'DailyFit',pack:'Strip of 15',cat:'vitamins',mrp:210,price:165,rx:false},
+  {id:'m15',name:'Vitamin C 500mg Chewable',salt:'Ascorbic Acid',brand:'ImmunoPlus',pack:'Pack of 20',cat:'vitamins',mrp:160,price:129,rx:false},
+  {id:'m16',name:'Moisturising Sunscreen SPF 50',salt:'Broad Spectrum Sunscreen',brand:'DermaGlow',pack:'50g Tube',cat:'skin',mrp:399,price:329,rx:false},
+  {id:'m17',name:'Acne Control Face Wash',salt:'Salicylic Acid 2%',brand:'ClearSkin',pack:'100ml Bottle',cat:'skin',mrp:240,price:199,rx:false},
+  {id:'m18',name:'Baby Diaper Rash Cream',salt:'Zinc Oxide',brand:'LittleCare',pack:'50g Tube',cat:'baby',mrp:165,price:139,rx:false},
+  {id:'m19',name:'Infant Multivitamin Drops',salt:'Vitamin A,D,C',brand:'TinyGrow',pack:'15ml Bottle',cat:'baby',mrp:180,price:152,rx:false},
+  {id:'m20',name:'Ashwagandha Capsules',salt:'Withania Somnifera',brand:'AyurNeer',pack:'Bottle of 60',cat:'ayurveda',mrp:399,price:339,rx:false},
+  {id:'m21',name:'Chyawanprash 500g',salt:'Herbal Immunity Jam',brand:'AyurNeer',pack:'1 Jar',cat:'ayurveda',mrp:280,price:239,rx:false},
+  {id:'m22',name:'N95 Mask (Pack of 5)',salt:'Particulate Respirator',brand:'SafeBreathe',pack:'Pack of 5',cat:'devices',mrp:250,price:199,rx:false},
+  {id:'m23',name:'Pulse Oximeter',salt:'SpO2 Measuring Device',brand:'PulseCheck',pack:'1 Unit',cat:'devices',mrp:1499,price:1199,rx:false},
+  {id:'m24',name:'Folic Acid 5mg Tablet',salt:'Folic Acid',brand:'MomCare',pack:'Strip of 30',cat:'women',mrp:55,price:42,rx:true},
+  {id:'m25',name:'Iron + Folic Acid Syrup',salt:'Ferrous Ascorbate',brand:'MomCare',pack:'200ml Bottle',cat:'women',mrp:165,price:139,rx:true},
+  {id:'m26',name:'Joint Support Glucosamine Tablet',salt:'Glucosamine + MSM',brand:'ElderEase',pack:'Strip of 15',cat:'elder',mrp:320,price:268,rx:false},
+  {id:'m27',name:'Adult Diaper (Medium, 10 pcs)',salt:'Absorbent Pad',brand:'ElderEase',pack:'Pack of 10',cat:'elder',mrp:399,price:339,rx:false},
+];
+
+let LABTESTS = [
+  {id:'l1',name:'Full Body Checkup',params:'71 parameters · CBC, Lipid, Liver, Kidney, Thyroid & more',price:999,mrp:2999,fasting:true,report:'24 hrs'},
+  {id:'l2',name:'Diabetes Screening (HbA1c + FBS)',params:'4 parameters',price:399,mrp:799,fasting:true,report:'12 hrs'},
+  {id:'l3',name:'Thyroid Profile (T3, T4, TSH)',params:'3 parameters',price:499,mrp:999,fasting:false,report:'24 hrs'},
+  {id:'l4',name:'Vitamin D Total Test',price:799,mrp:1499,params:'1 parameter',fasting:false,report:'48 hrs'},
+  {id:'l5',name:'Complete Blood Count (CBC)',params:'28 parameters',price:299,mrp:599,fasting:false,report:'6 hrs'},
+  {id:'l6',name:'Lipid Profile',params:'8 parameters · Cholesterol, HDL, LDL, Triglycerides',price:449,mrp:899,fasting:true,report:'24 hrs'},
+  {id:'l7',name:'Liver Function Test (LFT)',params:'12 parameters',price:599,mrp:1199,fasting:true,report:'24 hrs'},
+  {id:'l8',name:'Kidney Function Test (KFT)',params:'10 parameters',price:599,mrp:1199,fasting:false,report:'24 hrs'},
+  {id:'l9',name:"Women's Health Panel",params:'CBC, Thyroid, Vitamin D, Iron studies',price:1299,mrp:2599,fasting:true,report:'48 hrs'},
+  {id:'l10',name:'Senior Citizen Health Package',params:'85 parameters · Full body + Cardiac risk markers',price:1499,mrp:3499,fasting:true,report:'48 hrs'},
+  {id:'l11',name:'Allergy Panel (Food & Environmental)',params:'52 allergens',price:2499,mrp:4999,fasting:false,report:'5 days'},
+  {id:'l12',name:'Vitamin B12 Test',params:'1 parameter',price:599,mrp:1099,fasting:false,report:'24 hrs'},
+];
+
+let SPECIALTIES = ['General Physician','Dermatologist',"Gynecologist",'Pediatrician','Cardiologist','Mental Wellness','Dietitian & Nutritionist','Orthopedician','ENT Specialist','Dentist','Ayurveda Doctor','Sexologist'];
+
+let DOCTORS = [
+  {id:'d1',name:'Dr. Aarav Mehta',spec:'General Physician',qual:'MBBS, MD (Medicine)',exp:14,rating:4.8,consults:'12.4k',fee:299,avail:true,slot:'Today, 4:30 PM',emoji:'🩺'},
+  {id:'d2',name:'Dr. Priya Nair',spec:'Dermatologist',qual:'MBBS, MD (Dermatology)',exp:9,rating:4.7,consults:'8.1k',fee:399,avail:true,slot:'Today, 6:00 PM',emoji:'🧑‍⚕️'},
+  {id:'d3',name:'Dr. Sunita Rao',spec:'Gynecologist',qual:'MBBS, MS (OBG)',exp:16,rating:4.9,consults:'15.2k',fee:449,avail:false,slot:'Tomorrow, 10:00 AM',emoji:'👩‍⚕️'},
+  {id:'d4',name:'Dr. Karan Shah',spec:'Pediatrician',qual:'MBBS, MD (Pediatrics)',exp:11,rating:4.8,consults:'9.8k',fee:349,avail:true,slot:'Today, 5:15 PM',emoji:'🧑‍⚕️'},
+  {id:'d5',name:'Dr. Ramesh Iyer',spec:'Cardiologist',qual:'MBBS, DM (Cardiology)',exp:20,rating:4.9,consults:'18.6k',fee:599,avail:false,slot:'Tomorrow, 9:30 AM',emoji:'🫀'},
+  {id:'d6',name:'Dr. Neha Kapoor',spec:'Mental Wellness',qual:'MBBS, MD (Psychiatry)',exp:8,rating:4.7,consults:'6.3k',fee:499,avail:true,slot:'Today, 7:00 PM',emoji:'🧠'},
+  {id:'d7',name:'Anjali Deshmukh',spec:'Dietitian & Nutritionist',qual:'M.Sc (Nutrition), RD',exp:7,rating:4.6,consults:'5.4k',fee:249,avail:true,slot:'Today, 3:00 PM',emoji:'🥗'},
+  {id:'d8',name:'Dr. Vikram Sengupta',spec:'Orthopedician',qual:'MBBS, MS (Ortho)',exp:13,rating:4.7,consults:'7.9k',fee:399,avail:true,slot:'Today, 8:00 PM',emoji:'🦴'},
+  {id:'d9',name:'Dr. Farah Khan',spec:'ENT Specialist',qual:'MBBS, MS (ENT)',exp:10,rating:4.6,consults:'6.7k',fee:349,avail:false,slot:'Tomorrow, 11:00 AM',emoji:'👂'},
+  {id:'d10',name:'Dr. Rohit Verma',spec:'Dentist',qual:'BDS, MDS',exp:9,rating:4.5,consults:'4.2k',fee:299,avail:true,slot:'Today, 2:30 PM',emoji:'🦷'},
+  {id:'d11',name:'Dr. Lakshmi Pillai',spec:'Ayurveda Doctor',qual:'BAMS, MD (Ayurveda)',exp:15,rating:4.8,consults:'10.1k',fee:299,avail:true,slot:'Today, 6:45 PM',emoji:'🌿'},
+  {id:'d12',name:'Dr. Sanjay Bhatt',spec:'Sexologist',qual:'MBBS, MD',exp:12,rating:4.6,consults:'5.9k',fee:449,avail:false,slot:'Tomorrow, 1:00 PM',emoji:'🩺'},
+];
+
+let ARTICLES = [
+  {ic:'🥗',title:'5 everyday foods that support your immunity',body:'Simple additions like citrus fruits, curd, nuts and leafy greens can meaningfully strengthen the body and its natural defences over time.'},
+  {ic:'❤️',title:'Understanding your blood pressure numbers',body:'Learn what the two numbers in a BP reading actually mean, and at what point a casual reading becomes worth discussing with a doctor.'},
+  {ic:'🌧️',title:'Monsoon health: common infections and prevention',body:'Waterborne and vector-borne illnesses rise sharply during the monsoon. Here are practical habits that lower the risk for a household.'},
+  {ic:'🩸',title:'Managing diabetes with everyday diet choices',body:'Small, consistent changes to meal timing and carbohydrate choices often matter more for blood sugar control than occasional strict dieting.'},
+  {ic:'🧓',title:'Why regular checkups matter more after 40',body:'Many conditions like hypertension and high cholesterol show no symptoms early on — routine screening is what actually catches them.'},
+  {ic:'🧠',title:'Mental health: when it is time to see a therapist',body:'Persistent changes in sleep, appetite, motivation or mood that last more than two weeks are a reasonable signal to seek support.'},
+];
+
+let COUPONS = [
+  {code:'FIRST20',desc:'20% off on your first medicine order, up to ₹150'},
+  {code:'TABIYAT100',desc:'Flat ₹100 off on orders above ₹999'},
+  {code:'LAB15',desc:'15% off on all lab test bookings'},
+  {code:'FREEDEL',desc:'Free delivery on orders below ₹499'},
+  {code:'PLUS5',desc:'Extra 5% off for Tabiyat Plus members'},
+];
+
+/* ---------------- STATE ---------------- */
+let state = {
+  profile:{loggedIn:false,name:'',phone:'',plus:false,wallet:120,addresses:[],family:[]},
+  cart:{}, // medicineId -> {type:'med', qty, id}
+  prescriptions:[],
+  orders:[],
+};
+
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+const $ = sel => document.querySelector(sel);
+const $all = sel => Array.from(document.querySelectorAll(sel));
+
+/* ---------------- BACKEND API CLIENT ----------------
+   This file is served directly by the Tabiyat backend (same origin), so all
+   calls are relative paths like /api/... — no CORS configuration needed.
+   If the backend is ever unreachable (e.g. this file opened standalone via
+   file://), catalog browsing still works using the bundled demo data below;
+   login, cart, checkout and orders require the backend to be running. */
+let TOKEN = null;
+try { TOKEN = localStorage.getItem('tabiyat_token'); } catch (e) { /* storage unavailable */ }
+let BACKEND_OK = true;
+
+async function apiCall(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (TOKEN) headers.Authorization = 'Bearer ' + TOKEN;
+  let res;
+  try {
+    res = await fetch(path, { ...opts, headers });
+  } catch (e) {
+    BACKEND_OK = false;
+    throw Object.assign(new Error('Could not reach the Tabiyat server. Is it running?'), { network: true });
+  }
+  let data = {};
+  try { data = await res.json(); } catch (e) { /* empty body */ }
+  if (!res.ok) {
+    if (res.status === 401) { TOKEN = null; try { localStorage.removeItem('tabiyat_token'); } catch (e) {} }
+    throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, code: data.code });
+  }
+  return data;
+}
+
+/* ---------------- TOAST ---------------- */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+function goPage(page){
+  $all('.page').forEach(p=>p.classList.remove('active'));
+  $('#page-'+page).classList.add('active');
+  $all('.nav-tab').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  $all('.bottom-nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='cart') renderCart();
+  if(page==='orders') renderOrders();
+  if(page==='profile') renderProfile();
+  if(page==='stores') loadStoresPage();
+  if(page==='savings') loadSavingsPage();
+}
+$all('.nav-tab').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
+$all('.bottom-nav button').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
+
+/* ---------------- MODAL HELPERS ---------------- */
+function openModal(html){
+  $('#modalRoot').innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">${html}</div>`;
+}
+function closeModal(){
+  $('#modalRoot').innerHTML='';
+  if(trackingInterval){ clearInterval(trackingInterval); trackingInterval=null; trackingOrderCode=null; }
+}
+
+/* ---------------- HERO CAROUSEL ---------------- */
+let heroIdx = 0;
+function renderHeroDots(){
+  const slides = $all('.hero-slide');
+  $('#heroDots').innerHTML = slides.map((_,i)=>`<span class="${i===heroIdx?'active':''}" onclick="setHero(${i})"></span>`).join('');
+}
+function setHero(i){
+  const slides = $all('.hero-slide');
+  slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+  heroIdx = i;
+  renderHeroDots();
+}
+setInterval(()=>{ setHero((heroIdx+1) % $all('.hero-slide').length); }, 5000);
+
+/* ---------------- QUICK ACTIONS ---------------- */
+const QUICK = [
+  {ic:'💊',label:'Order Medicines',fn:"goPage('medicines')"},
+  {ic:'📤',label:'Upload Prescription',fn:"openUploadRx()"},
+  {ic:'🧪',label:'Book Lab Test',fn:"goPage('labtests')"},
+  {ic:'🩺',label:'Consult Doctor',fn:"goPage('doctors')"},
+  {ic:'🏪',label:'Find a Store',fn:"goPage('stores')"},
+  {ic:'💰',label:'Save with Generics',fn:"goPage('savings')"},
+  {ic:'⏰',label:'Refill Reminders',fn:"goPage('profile')"},
+  {ic:'💡',label:'Suggest a Drug / Idea',fn:"openSuggestionBox()"},
+];
+$('#quickGrid').innerHTML = QUICK.map(q=>`<button class="quick-card" onclick="${q.fn}"><span class="ic">${q.ic}</span>${q.label}</button>`).join('');
+
+/* ---------------- CATEGORY TILES (home) ---------------- */
+$('#catTiles').innerHTML = CATEGORIES.slice(0,6).map(c=>`
+  <button class="quick-card" onclick="openMedicines('${c.id}')"><span class="ic">${c.ic}</span>${c.name}</button>
+`).join('');
+function openMedicines(catId){ goPage('medicines'); setMedCategory(catId); }
+
+/* ---------------- MEDICINE RENDERING ---------------- */
+let medCatFilter = 'all';
+let medSearchTerm = '';
+
+function medCardHTML(m){
+  const inCart = state.cart[m.id];
+  const offPct = Math.round((1 - m.price/m.mrp)*100);
+  return `
+  <div class="card">
+    <div class="med-emoji" style="cursor:pointer;" onclick="openProductDetail('${m.id}')">${CATEGORIES.find(c=>c.id===m.cat)?.ic || '💊'}</div>
+    <div class="card-body">
+      <div class="tag-row">
+        ${m.rx? '<span class="tag rx">℞ Required</span>' : '<span class="tag otc">OTC</span>'}
+        ${offPct>0? `<span class="tag off">${offPct}% OFF</span>` : ''}
+      </div>
+      <div class="med-name" style="cursor:pointer;" onclick="openProductDetail('${m.id}')">${m.name}</div>
+      <div class="med-meta">${m.brand} · ${m.pack}</div>
+      ${m.rating ? `<div class="med-meta" style="color:var(--success);font-weight:700;">★ ${m.rating} <span style="color:var(--muted);font-weight:500;">(${m.ratingCount})</span></div>` : ''}
+      <div class="price-row"><span class="now">${fmt(m.price)}</span><span class="mrp">${fmt(m.mrp)}</span></div>
+      ${m.sub ? `<button class="sub-link" onclick="showSubstitutes('${m.id}')">See generic alternative, save up to ${Math.round((1-(m.sub[0].price/m.price))*100)}% →</button>` : ''}
+    </div>
+    <div class="card-foot">
+      ${inCart ? `
+        <div class="qty-stepper">
+          <button onclick="changeQty('${m.id}',-1)">−</button>
+          <span>${inCart.qty}</span>
+          <button onclick="changeQty('${m.id}',1)">+</button>
+        </div>` : `<button class="btn primary" onclick="addToCart('${m.id}')">Add to cart</button>`}
+    </div>
+  </div>`;
+}
+
+function renderMedCatChips(){
+  const chips = [{id:'all',name:'All',ic:'🗂️'}, ...CATEGORIES];
+  $('#medCatChips').innerHTML = chips.map(c=>`<button class="chip ${medCatFilter===c.id?'active':''}" onclick="setMedCategory('${c.id}')">${c.ic} ${c.name}</button>`).join('');
+}
+function setMedCategory(id){ medCatFilter = id; renderMedicinesPage(); }
+
+function renderMedicinesPage(){
+  renderMedCatChips();
+  let list = MEDICINES;
+  if(medCatFilter!=='all') list = list.filter(m=>m.cat===medCatFilter);
+  if(medSearchTerm) list = list.filter(m=> (m.name+m.salt+m.brand).toLowerCase().includes(medSearchTerm.toLowerCase()));
+  $('#medResultCount').textContent = `${list.length} product${list.length!==1?'s':''} found`;
+  $('#medGrid').innerHTML = list.length ? list.map(medCardHTML).join('') : `<div class="empty-state" style="grid-column:1/-1"><div class="ic">🔍</div>No products match your search.</div>`;
+}
+
+function showSubstitutes(id){
+  const m = MEDICINES.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Generic alternatives</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Same salt composition (${m.salt}), lower price — choose what works for you.</p>
+        <div class="cart-item"><div class="ci-emoji">💊</div><div class="ci-info"><b>${m.name}</b><div class="ci-meta">Branded · ${fmt(m.price)}</div></div>
+          <button class="btn primary sm" onclick="closeModal();addToCart('${m.id}')">Add</button>
+        </div>
+        ${m.sub.map(s=>`
+          <div class="cart-item" style="border-color:var(--success);">
+            <div class="ci-emoji">🌿</div>
+            <div class="ci-info"><b>${s.name}</b><div class="ci-meta">Generic · <span style="color:var(--success);font-weight:700;">${fmt(s.price)}</span></div></div>
+            <button class="btn ghost sm" onclick="closeModal();toast('This generic SKU is illustrative in this demo catalog')">Add</button>
+          </div>`).join('')}
+      </div>
+    </div>`);
+}
+
+/* ---------------- PRODUCT DETAIL PAGE ---------------- */
+async function openProductDetail(id){
+  document.body.style.overflow = 'hidden';
+  document.getElementById('pdpRoot').innerHTML = `<div class="pdp-overlay"><div style="padding:60px;text-align:center;color:var(--muted);">Loading…</div></div>`;
+  let m;
+  try{ m = await apiCall('/api/medicines/'+id); }
+  catch(e){ closeProductDetail(); toast(e.message); return; }
+  renderProductDetail(m);
+}
+function closeProductDetail(){
+  document.getElementById('pdpRoot').innerHTML = '';
+  document.body.style.overflow = '';
+}
+function renderProductDetail(m){
+  const offPct = Math.round((1 - m.price/m.mrp)*100);
+  const icon = CATEGORIES.find(c=>c.id===m.cat || c.id===m.category)?.ic || '💊';
+  const inCart = state.cart[m.id];
+
+  // group variant siblings by their distinct sizes / flavors for the selector UI
+  const sizes = m.variants.length ? [...new Set(m.variants.map(v=>v.size_label))] : [];
+  const flavors = m.variants.length ? [...new Set(m.variants.map(v=>v.flavor_label))] : [];
+
+  document.getElementById('pdpRoot').innerHTML = `
+    <div class="pdp-overlay">
+      <div class="pdp-topbar">
+        <button class="pdp-back" onclick="closeProductDetail()">←</button>
+        <div class="title">${m.brand||''}</div>
+      </div>
+      <div class="pdp-hero">
+        <div class="pdp-hero-emoji">${icon}</div>
+        <div class="pdp-badges">
+          ${m.recentBuyers ? `<div class="pdp-badge"><span class="ic">👥</span>${m.recentBuyers} people bought recently</div>` : ''}
+        </div>
+        ${m.rating ? `<div class="pdp-rating-badge"><span class="stars">★ ${m.rating}</span><span class="count">${m.ratingCount} ratings</span></div>` : ''}
+      </div>
+      <div class="pdp-body">
+        <h1 class="pdp-title">${m.name}</h1>
+        <div class="pdp-meta-line">${m.salt||''} ${m.rx?' · <span style="color:var(--rx);font-weight:700;">℞ Prescription required</span>':''}</div>
+        <div class="pdp-price-row">
+          <span class="now">${fmt(m.price)}</span>
+          ${m.mrp>m.price?`<span class="mrp">${fmt(m.mrp)}</span><span class="off">${offPct}% off</span>`:''}
+        </div>
+
+        ${m.variants.length ? `
+        <div class="pdp-variant-section">
+          ${sizes.length>1 ? `
+          <div class="pdp-variant-label"><b>Size:</b> ${m.sizeLabel}</div>
+          <div class="pdp-variant-row">
+            ${sizes.map(s=>`<button class="pdp-chip ${s===m.sizeLabel?'active':''}" onclick="switchVariant('${m.variantGroup}','${escapeAttr(s)}','${escapeAttr(m.flavorLabel)}')">${s}</button>`).join('')}
+          </div>` : ''}
+          ${flavors.length>1 ? `
+          <div class="pdp-variant-label"><b>Variant:</b> ${m.flavorLabel}</div>
+          <div class="pdp-variant-row">
+            ${flavors.map(f=>`<button class="pdp-chip ${f===m.flavorLabel?'active':''}" onclick="switchVariant('${m.variantGroup}','${escapeAttr(m.sizeLabel)}','${escapeAttr(f)}')">${f}</button>`).join('')}
+          </div>` : ''}
+        </div>` : ''}
+
+        <div class="pdp-delivery-box">⏱️ Delivery by <b>${m.deliveryEta}</b></div>
+
+        ${m.substitutes && m.substitutes.length ? `
+          <div class="pdp-section-title">Generic alternative</div>
+          ${m.substitutes.map(s=>`
+            <div class="pdp-subs-row">
+              <div class="info"><b>${s.name}</b><div class="meta">Same composition · lower price</div></div>
+              <div style="font-weight:700;color:var(--success);">${fmt(s.price)}</div>
+            </div>`).join('')}
+        ` : ''}
+
+        ${m.info ? renderMedicineInfoSection(m.info) : ''}
+
+        <div class="pdp-section-title">Product details</div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">
+          <div><b style="color:var(--text);">Pack size:</b> ${m.pack}</div>
+          <div><b style="color:var(--text);">Composition:</b> ${m.salt||'—'}</div>
+          <div><b style="color:var(--text);">Manufacturer:</b> ${m.brand||'—'}</div>
+        </div>
+        <div style="margin-top:20px;">
+          <button class="btn ghost sm" onclick="openReminderForm('${m.id}','${m.name.replace(/'/g,"\\'")}')">⏰ Set a refill reminder</button>
+        </div>
+      </div>
+      <div class="pdp-stickybar">
+        <div class="pack-label">${m.pack}</div>
+        ${inCart ? `
+          <div class="qty-stepper">
+            <button onclick="changeQty('${m.id}',-1).then(()=>refreshPdpStickyBar('${m.id}'))">−</button>
+            <span id="pdpQty">${inCart.qty}</span>
+            <button onclick="changeQty('${m.id}',1).then(()=>refreshPdpStickyBar('${m.id}'))">+</button>
+          </div>` : `<button class="btn primary" onclick="addToCart('${m.id}').then(()=>refreshPdpStickyBar('${m.id}'))">ADD</button>`}
+      </div>
+    </div>`;
+}
+function escapeAttr(str){ return String(str||'').replace(/'/g, "\\'"); }
+function switchVariant(group, size, flavor){
+  const match = MEDICINES.find(x=>x.variantGroup===group && x.sizeLabel===size && x.flavorLabel===flavor);
+  if(match) openProductDetail(match.id);
+}
+function refreshPdpStickyBar(id){
+  // re-render just the sticky bar's quantity controls after a cart change,
+  // without losing scroll position by re-fetching/re-rendering the whole page
+  const inCart = state.cart[id];
+  const bar = document.querySelector('.pdp-stickybar');
+  if(!bar) return;
+  const right = bar.children[1];
+  if(inCart){
+    right.outerHTML = `<div class="qty-stepper">
+      <button onclick="changeQty('${id}',-1).then(()=>refreshPdpStickyBar('${id}'))">−</button>
+      <span id="pdpQty">${inCart.qty}</span>
+      <button onclick="changeQty('${id}',1).then(()=>refreshPdpStickyBar('${id}'))">+</button>
+    </div>`;
+  } else {
+    right.outerHTML = `<button class="btn primary" onclick="addToCart('${id}').then(()=>refreshPdpStickyBar('${id}'))">ADD</button>`;
+  }
+}
+
+function renderMedicineInfoSection(info){
+  const section = (id, title, body) => `
+    <div class="info-accordion" id="acc-${id}">
+      <div class="info-accordion-head" onclick="toggleAccordion('acc-${id}')">
+        <span>${title}</span><span class="chev">▾</span>
+      </div>
+      <div class="info-accordion-body">${body}</div>
+    </div>`;
+  let html = '<div class="pdp-section-title">Medicine information</div>';
+  if(info.uses.length) html += section('uses', 'Uses', `<ul>${info.uses.map(u=>`<li>${u}</li>`).join('')}</ul>`);
+  if(info.howItWorks) html += section('how', 'How it works', `<p style="margin:0;">${info.howItWorks}</p>`);
+  if(info.sideEffects.length) html += section('side', 'Side effects', `<ul>${info.sideEffects.map(s=>`<li>${s}</li>`).join('')}</ul>`);
+  if(info.precautions.length) html += section('prec', 'Precautions', `<ul>${info.precautions.map(p=>`<li>${p}</li>`).join('')}</ul>`);
+  if(info.faqs.length) html += section('faq', 'FAQs', info.faqs.map(f=>`<div class="info-faq-item"><div class="q">${f.q}</div><div>${f.a}</div></div>`).join(''));
+  html += `<div class="info-disclaimer">ℹ️ ${info.disclaimer}</div>`;
+  return html;
+}
+function toggleAccordion(id){
+  document.getElementById(id).classList.toggle('open');
+}
+
+/* ---------------- REMINDERS ---------------- */
+function openReminderForm(medicineId, medicineName){
+  if(!TOKEN){ toast('Please login first to set a reminder'); goPage('profile'); return; }
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Set a refill reminder</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="field"><label>Medicine</label><input id="remMedName" value="${medicineName.replace(/"/g,'&quot;')}" ${medicineId?'readonly':''}></div>
+        <div class="field-row">
+          <div class="field"><label>Dosage (optional)</label><input id="remDosage" placeholder="e.g. 1 tablet"></div>
+          <div class="field"><label>Time</label><input id="remTime" type="time" value="09:00"></div>
+        </div>
+        <div class="field"><label>Repeat</label>
+          <select id="remFrequency"><option value="daily">Every day</option><option value="1,2,3,4,5">Weekdays only</option><option value="6,7">Weekends only</option></select>
+        </div>
+        <div class="error-msg" id="remError" style="color:var(--rx);font-size:12.5px;margin-bottom:10px;"></div>
+        <button class="btn primary" onclick="submitReminder('${medicineId||''}')">Save reminder</button>
+      </div>
+    </div>`);
+}
+async function submitReminder(medicineId){
+  const medicineName = $('#remMedName').value.trim();
+  const dosage = $('#remDosage').value.trim();
+  const timeOfDay = $('#remTime').value;
+  const frequency = $('#remFrequency').value;
+  const errEl = $('#remError');
+  errEl.textContent = '';
+  if(!medicineName){ errEl.textContent = 'Medicine name is required.'; return; }
+  if(!timeOfDay){ errEl.textContent = 'Please choose a time.'; return; }
+  try{
+    await apiCall('/api/reminders', {method:'POST', body: JSON.stringify({medicineId: medicineId||undefined, medicineName, dosage, timeOfDay, frequency})});
+    closeModal();
+    toast('Reminder set for '+timeOfDay);
+    if(profileTab==='reminders') renderProfile();
+  }catch(e){ errEl.textContent = e.message; }
+}
+async function loadReminders(){
+  try{ return await apiCall('/api/reminders'); }
+  catch(e){ toast(e.message); return []; }
+}
+async function toggleReminderActive(id, active){
+  try{ await apiCall(`/api/reminders/${id}`, {method:'PUT', body: JSON.stringify({active})}); renderProfile(); }
+  catch(e){ toast(e.message); }
+}
+async function deleteReminder(id){
+  try{ await apiCall(`/api/reminders/${id}`, {method:'DELETE'}); renderProfile(); toast('Reminder removed'); }
+  catch(e){ toast(e.message); }
+}
+const FREQ_LABELS = {daily:'Every day', '1,2,3,4,5':'Weekdays', '6,7':'Weekends'};
+
+/* Poll for due reminders while the app is open (browser-tab-only — see
+   README for what real push notifications would additionally require). */
+let reminderPollTimer = null;
+function startReminderPolling(){
+  if(reminderPollTimer) return;
+  checkDueReminders();
+  reminderPollTimer = setInterval(checkDueReminders, 60000);
+}
+function stopReminderPolling(){
+  if(reminderPollTimer){ clearInterval(reminderPollTimer); reminderPollTimer=null; }
+}
+async function checkDueReminders(){
+  if(!TOKEN) return;
+  let due;
+  try{ due = await apiCall('/api/reminders/due-now'); }catch(e){ return; }
+  due.forEach(r=>showReminderAlert(r));
+}
+function showReminderAlert(reminder){
+  const id = 'rem-alert-'+reminder.id;
+  if(document.getElementById(id)) return;
+  const el = document.createElement('div');
+  el.className = 'reminder-alert-toast';
+  el.id = id;
+  el.innerHTML = `
+    <div class="ic">⏰</div>
+    <div class="body">
+      <b>Time for ${reminder.medicineName}</b>
+      <div class="meta">${reminder.dosage ? reminder.dosage+' · ' : ''}${reminder.timeOfDay}</div>
+    </div>
+    <button class="dismiss" onclick="dismissReminderAlert(${reminder.id})">Got it</button>`;
+  document.body.appendChild(el);
+  apiCall(`/api/reminders/${reminder.id}/mark-fired`, {method:'POST'}).catch(()=>{});
+}
+function dismissReminderAlert(id){
+  const el = document.getElementById('rem-alert-'+id);
+  if(el) el.remove();
+}
+
+/* ---------------- HEALTH RECORDS ---------------- */
+function openHealthRecordUpload(){
+  if(!TOKEN){ toast('Please login first'); goPage('profile'); return; }
+  const familyOptions = state.profile.family.map(f=>`<option value="${f.id}">${f.name}</option>`).join('');
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Upload health record</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="field"><label>Title</label><input id="hrTitle" placeholder="e.g. Blood test report, March 2026"></div>
+        <div class="field"><label>Category</label>
+          <select id="hrCategory">
+            <option value="prescription">Prescription</option>
+            <option value="lab_report">Lab report</option>
+            <option value="insurance">Insurance</option>
+            <option value="other" selected>Other</option>
+          </select>
+        </div>
+        ${state.profile.family.length ? `<div class="field"><label>For (optional)</label><select id="hrFamilyMember"><option value="">Myself</option>${familyOptions}</select></div>` : ''}
+        <div class="upload-box" onclick="document.getElementById('hrFile').click()">
+          📤 Click to upload a photo or PDF<br>
+          <input type="file" id="hrFile" accept="image/*,.pdf" style="display:none">
+        </div>
+        <div class="error-msg" id="hrError" style="color:var(--rx);font-size:12.5px;margin:10px 0;"></div>
+        <button class="btn primary" onclick="submitHealthRecord()">Upload</button>
+      </div>
+    </div>`);
+}
+function submitHealthRecord(){
+  const title = $('#hrTitle').value.trim();
+  const category = $('#hrCategory').value;
+  const familyMemberId = $('#hrFamilyMember') ? $('#hrFamilyMember').value || null : null;
+  const fileInput = $('#hrFile');
+  const errEl = $('#hrError');
+  errEl.textContent = '';
+  if(!title){ errEl.textContent = 'Please enter a title.'; return; }
+  if(!fileInput.files || !fileInput.files[0]){ errEl.textContent = 'Please choose a file.'; return; }
+  const f = fileInput.files[0];
+  if(f.size > 6*1024*1024){ errEl.textContent = 'File too large (max 6MB).'; return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const base64 = String(reader.result).split(',')[1] || '';
+    try{
+      await apiCall('/api/health-records', {method:'POST', body: JSON.stringify({title, category, familyMemberId, filename:f.name, dataBase64:base64})});
+      await refreshHealthRecords();
+      closeModal();
+      renderProfile();
+      toast('Health record uploaded');
+    }catch(e){ errEl.textContent = e.message; }
+  };
+  reader.readAsDataURL(f);
+}
+async function downloadHealthRecord(id, filename){
+  try{
+    const res = await fetch(`/api/health-records/${id}/file`, { headers: TOKEN ? {Authorization:'Bearer '+TOKEN} : {} });
+    if(!res.ok) throw new Error('Could not download file');
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename || 'health-record';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }catch(e){ toast(e.message); }
+}
+async function deleteHealthRecord(id){
+  try{ await apiCall(`/api/health-records/${id}`, {method:'DELETE'}); await refreshHealthRecords(); renderProfile(); toast('Record deleted'); }
+  catch(e){ toast(e.message); }
+}
+
+function syncCartFromBackend(items){
+  state.cart = {};
+  (items||[]).forEach(it=>{ state.cart[it.id] = {type:'med', qty:it.qty, id:it.id}; });
+  updateCartBadge();
+}
+
+async function addToCart(id){
+  if(!TOKEN){ toast('Please login first to add items to your cart'); goPage('profile'); return; }
+  try{
+    const cart = await apiCall('/api/cart', {method:'POST', body: JSON.stringify({medicineId:id, qty:1})});
+    syncCartFromBackend(cart);
+    renderMedicinesPage(); renderHomeGrids();
+    toast('Added to cart');
+  }catch(e){ toast(e.message); }
+}
+async function changeQty(id, delta){
+  if(!TOKEN) return;
+  const current = state.cart[id]?.qty || 0;
+  const next = current + delta;
+  try{
+    const cart = next<=0
+      ? await apiCall('/api/cart/'+id, {method:'DELETE'})
+      : await apiCall('/api/cart/'+id, {method:'PUT', body: JSON.stringify({qty:next})});
+    syncCartFromBackend(cart);
+    renderMedicinesPage(); renderHomeGrids();
+    if($('#page-cart').classList.contains('active')) renderCart();
+  }catch(e){ toast(e.message); }
+}
+function updateCartBadge(){
+  const count = Object.values(state.cart).reduce((s,c)=>s+c.qty,0);
+  $('#cartBadge').textContent = count;
+}
+
+/* ---------------- HOME GRIDS ---------------- */
+function renderHomeGrids(){
+  $('#homeMedGrid').innerHTML = MEDICINES.slice(0,4).map(medCardHTML).join('');
+  $('#homeLabGrid').innerHTML = LABTESTS.slice(0,4).map(labCardHTML).join('');
+  $('#homeDocGrid').innerHTML = DOCTORS.slice(0,4).map(docCardHTML).join('');
+}
+
+/* ---------------- LAB TESTS ---------------- */
+function labCardHTML(l){
+  const offPct = Math.round((1-l.price/l.mrp)*100);
+  return `
+  <div class="lab-card">
+    <div class="perf-strip accent"></div>
+    <div class="lc-body">
+      <h3>${l.name}</h3>
+      <div class="params">${l.params}</div>
+      <div class="lab-feats">
+        <span>🏠 Home collection</span>
+        <span>⏱️ Report in ${l.report}</span>
+        ${l.fasting? '<span>🍽️ Fasting required</span>' : ''}
+      </div>
+      <div class="price-row"><span class="now">${fmt(l.price)}</span><span class="mrp">${fmt(l.mrp)}</span>${offPct>0?`<span class="tag off">${offPct}% OFF</span>`:''}</div>
+    </div>
+    <div class="card-foot"><button class="btn primary" onclick="openBookLab('${l.id}')">Book now</button></div>
+  </div>`;
+}
+$('#labGrid').innerHTML = LABTESTS.map(labCardHTML).join('');
+
+function openBookLab(id){
+  if(!TOKEN){ toast('Please login first to book a test'); goPage('profile'); return; }
+  const l = LABTESTS.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Book: ${l.name}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="field"><label>Collection address</label><input id="labAddr" placeholder="House no, street, area, city, pincode"></div>
+        <div class="field-row">
+          <div class="field"><label>Preferred date</label><input type="date" id="labDate"></div>
+          <div class="field"><label>Time slot</label>
+            <select id="labTime"><option>7:00 AM - 9:00 AM</option><option>9:00 AM - 11:00 AM</option><option>5:00 PM - 7:00 PM</option></select>
+          </div>
+        </div>
+        ${l.fasting? '<p style="font-size:12.5px;color:var(--rx);">⚠️ This test requires 10–12 hrs fasting before sample collection.</p>' : ''}
+        <div class="summary-row total"><span>Total payable</span><span>${fmt(l.price)}</span></div>
+        <button class="btn primary" onclick="confirmLabBooking('${id}')">Confirm booking</button>
+      </div>
+    </div>`);
+}
+async function confirmLabBooking(id){
+  const addr = $('#labAddr').value.trim() || 'Saved address';
+  const date = $('#labDate').value || 'Tomorrow';
+  const time = $('#labTime').value;
+  try{
+    const order = await apiCall('/api/orders/book-lab', {method:'POST', body: JSON.stringify({labTestId:id, date, time, address:addr})});
+    closeModal();
+    toast('Lab test booked! Track it in My Orders.');
+    goPage('orders');
+    simulateProgress(order.id, order.type);
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------------- DOCTORS ---------------- */
+let specFilter = 'all';
+function docCardHTML(d){
+  return `
+  <div class="doc-card">
+    <div class="doc-avatar">${d.emoji}</div>
+    <div class="doc-info">
+      <h3>${d.name}</h3>
+      <div class="spec">${d.spec}</div>
+      <div class="meta">${d.qual} · ${d.exp} yrs experience</div>
+      <div class="doc-bottom">
+        <div><span class="rating-pill">★ ${d.rating}</span> <span style="font-size:11.5px;color:var(--muted);">${d.consults} consults</span></div>
+        <div style="font-family:var(--font-mono);font-weight:700;">${fmt(d.fee)}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <div style="font-size:12px;color:var(--muted);">${d.avail? '<span class="avail-dot"></span>Available now' : '🕐 Next: '+d.slot}</div>
+        <button class="btn primary sm" onclick="openBookDoctor('${d.id}')">Book consult</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderSpecChips(){
+  const chips = ['all', ...SPECIALTIES];
+  $('#specChips').innerHTML = chips.map(s=>`<button class="chip ${specFilter===s?'active':''}" onclick="setSpec('${s}')">${s==='all'?'All Specialities':s}</button>`).join('');
+}
+function setSpec(s){ specFilter=s; renderDoctorsPage(); }
+function renderDoctorsPage(){
+  renderSpecChips();
+  const list = specFilter==='all'? DOCTORS : DOCTORS.filter(d=>d.spec===specFilter);
+  $('#docGrid').innerHTML = list.map(docCardHTML).join('');
+}
+
+function openBookDoctor(id){
+  if(!TOKEN){ toast('Please login first to book a consult'); goPage('profile'); return; }
+  const d = DOCTORS.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Book ${d.name}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="field"><label>Consultation mode</label>
+          <select id="docMode"><option>Video call</option><option>Audio call</option><option>Chat</option></select>
+        </div>
+        <div class="field"><label>Choose a slot</label>
+          <div class="slot-grid" id="slotGrid">
+            ${['2:00 PM','4:30 PM','6:00 PM','7:15 PM','8:00 PM','9:00 PM'].map((s,i)=>`<button class="slot ${i===0?'active':''}" onclick="pickSlot(this)">${s}</button>`).join('')}
+          </div>
+        </div>
+        <div class="field"><label>Briefly describe your concern</label><textarea id="docNote" rows="3" placeholder="E.g. fever since 2 days, mild cough..."></textarea></div>
+        <div class="summary-row total"><span>Consultation fee</span><span>${fmt(d.fee)}</span></div>
+        <button class="btn primary" onclick="confirmDoctorBooking('${id}')">Confirm &amp; pay</button>
+      </div>
+    </div>`);
+}
+function pickSlot(el){ $all('#slotGrid .slot').forEach(s=>s.classList.remove('active')); el.classList.add('active'); }
+async function confirmDoctorBooking(id){
+  const mode = $('#docMode').value;
+  const slot = $('#slotGrid .slot.active').textContent;
+  const note = $('#docNote').value.trim();
+  try{
+    const order = await apiCall('/api/orders/book-doctor', {method:'POST', body: JSON.stringify({doctorId:id, mode, slot, note})});
+    closeModal();
+    toast('Appointment booked!');
+    goPage('orders');
+    simulateProgress(order.id, order.type);
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------------- PRESCRIPTION UPLOAD ---------------- */
+function openUploadRx(){
+  if(!TOKEN){ toast('Please login first to upload a prescription'); goPage('profile'); return; }
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Upload prescription</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="upload-box" onclick="document.getElementById('rxFile').click()">
+          📤 Click to upload a photo or PDF of your prescription<br>
+          <input type="file" id="rxFile" accept="image/*,.pdf" style="display:none" onchange="handleRxUpload(this)">
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:14px;">A registered pharmacist will verify your prescription before your order for ℞-required medicines is dispatched.</p>
+      </div>
+    </div>`);
+}
+async function refreshPrescriptions(){
+  if(!TOKEN){ state.prescriptions = []; return; }
+  try{ state.prescriptions = await apiCall('/api/prescriptions'); }catch(e){ /* leave as-is */ }
+}
+function handleRxUpload(input){
+  if(!input.files || !input.files[0]) return;
+  const f = input.files[0];
+  if(f.size > 6*1024*1024){ toast('File too large (max 6MB)'); return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const base64 = String(reader.result).split(',')[1] || '';
+    try{
+      await apiCall('/api/prescriptions', {method:'POST', body: JSON.stringify({filename:f.name, dataBase64:base64})});
+      await refreshPrescriptions();
+      closeModal();
+      toast('Prescription uploaded — pending pharmacist verification');
+    }catch(e){ toast(e.message); }
+  };
+  reader.readAsDataURL(f);
+}
+
+/* ---------------- SUGGESTION BOX ---------------- */
+function openSuggestionBox(){
+  if(!TOKEN){ toast('Please login first to send a suggestion'); goPage('profile'); return; }
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Suggest a drug or idea</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Tell us if there's a medicine we don't stock yet, or any idea to make Tabiyat better. It goes straight to our team.</p>
+        <div class="field"><label>What's this about?</label>
+          <select id="suggestionType">
+            <option value="drug">Request a new drug to stock</option>
+            <option value="idea">An idea or feature request</option>
+            <option value="feedback">General feedback</option>
+          </select>
+        </div>
+        <div class="field"><label>Your message</label><textarea id="suggestionMessage" rows="4" placeholder="E.g. Please add Allegra 120mg, my regular pharmacy keeps running out..." maxlength="1000"></textarea></div>
+        <div class="error-msg" id="suggestionError" style="color:var(--rx);font-size:12.5px;margin-bottom:10px;"></div>
+        <button class="btn primary" onclick="submitSuggestion()">Send to Tabiyat team</button>
+      </div>
+    </div>`);
+}
+async function submitSuggestion(){
+  const type = $('#suggestionType').value;
+  const message = $('#suggestionMessage').value.trim();
+  const errEl = $('#suggestionError');
+  errEl.textContent = '';
+  if(!message){ errEl.textContent = 'Please write a message first.'; return; }
+  try{
+    await apiCall('/api/suggestions', {method:'POST', body: JSON.stringify({type, message})});
+    closeModal();
+    toast('Thanks! Your suggestion has been sent to our team.');
+  }catch(e){ errEl.textContent = e.message; }
+}
+
+/* ---------------- CART PAGE ---------------- */
+function cartItemRef(c){
+  return c.type==='lab' ? LABTESTS.find(l=>l.id===c.id) : MEDICINES.find(m=>m.id===c.id);
+}
+let appliedCoupon = null;
+function renderCart(){
+  const items = Object.values(state.cart);
+  if(!items.length){
+    $('#cartContent').innerHTML = `<div class="empty-state"><div class="ic">🛒</div>Your cart is empty.<br><button class="btn primary sm" style="margin-top:14px;" onclick="goPage('medicines')">Browse medicines</button></div>`;
+    return;
+  }
+  const hasRx = items.some(c=> cartItemRef(c)?.rx);
+  const subtotal = items.reduce((s,c)=> s + (cartItemRef(c)?.price||0) * c.qty, 0);
+  const plusDiscount = state.profile.plus ? Math.round(subtotal*0.05) : 0;
+  const couponDiscount = appliedCoupon ? Math.round(subtotal*0.05) : 0; // preview only — backend computes the exact figure at checkout
+  const delivery = subtotal >= 499 ? 0 : 49;
+  const total = Math.max(0, subtotal - plusDiscount - couponDiscount) + delivery;
+
+  const rows = items.map(c=>{
+    const ref = cartItemRef(c);
+    if(!ref) return '';
+    return `
+    <div class="cart-item">
+      <div class="ci-emoji">💊</div>
+      <div class="ci-info">
+        <b>${ref.name}</b>
+        <div class="ci-meta">${fmt(ref.price)} each ${ref.rx?'· <span style="color:var(--rx);">℞ Required</span>':''}</div>
+      </div>
+      <div class="qty-stepper">
+        <button onclick="changeQty('${c.id}',-1)">−</button><span>${c.qty}</span><button onclick="changeQty('${c.id}',1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  $('#cartContent').innerHTML = `
+    <div class="cart-layout">
+      <div>
+        ${hasRx ? `<div class="coupon-card" style="border-color:var(--rx);background:var(--rx-bg);"><div><div class="code" style="color:var(--rx);">℞ Prescription needed</div><div class="desc">Some items require a valid prescription. Upload one before checkout.</div></div><button class="btn danger sm" onclick="openUploadRx()">Upload</button></div>` : ''}
+        ${rows}
+      </div>
+      <div class="summary-box">
+        <div class="coupon-box"><input id="couponInput" placeholder="Enter coupon code" value="${appliedCoupon||''}"><button class="btn ghost sm" onclick="applyCoupon()">Apply</button></div>
+        <div class="summary-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+        ${plusDiscount>0?`<div class="summary-row"><span>Tabiyat Plus discount</span><span style="color:var(--success);">−${fmt(plusDiscount)}</span></div>`:''}
+        ${couponDiscount>0?`<div class="summary-row"><span>Coupon (${appliedCoupon})</span><span style="color:var(--success);">−${fmt(couponDiscount)} (approx.)</span></div>`:''}
+        <div class="summary-row"><span>Delivery</span><span>${delivery===0?'FREE':fmt(delivery)}</span></div>
+        <div class="summary-row total"><span>Total</span><span>${fmt(total)}</span></div>
+        <button class="btn primary" style="margin-top:8px;" onclick="openCheckout(${total},${hasRx},${delivery})">Proceed to checkout</button>
+      </div>
+    </div>`;
+}
+async function applyCoupon(){
+  const code = $('#couponInput').value.trim().toUpperCase();
+  if(!code) return;
+  const items = Object.values(state.cart);
+  const subtotal = items.reduce((s,c)=> s + (cartItemRef(c)?.price||0) * c.qty, 0);
+  try{
+    const result = await apiCall('/api/coupons/validate', {method:'POST', body: JSON.stringify({code, orderAmount:subtotal})});
+    appliedCoupon = code;
+    toast(`Coupon ${code} applied — ${result.description}`);
+    renderCart();
+  }catch(e){ appliedCoupon = null; toast(e.message); }
+}
+
+function openCheckout(total, hasRx, deliveryFee){
+  if(!TOKEN){ toast('Please login first to checkout'); goPage('profile'); return; }
+  if(hasRx && state.prescriptions.length===0){
+    toast('Please upload a prescription before checkout');
+    openUploadRx();
+    return;
+  }
+  const walletUsable = Math.min(state.profile.wallet, total);
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Checkout</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <div class="field"><label>How would you like to get this?</label>
+          <div class="pdp-variant-row" style="margin-top:6px;">
+            <button type="button" class="pdp-chip active" id="modeDelivery" onclick="setCheckoutMode('delivery',${total},${deliveryFee})">🚚 Home delivery</button>
+            <button type="button" class="pdp-chip" id="modePickup" onclick="setCheckoutMode('pickup',${total},${deliveryFee})">🏪 Store pickup</button>
+          </div>
+        </div>
+        <div id="checkoutAddressField" class="field"><label>Delivery address</label><input id="checkoutAddr" placeholder="House no, street, area, city, pincode" value="${state.profile.addresses[0]?.line||''}"></div>
+        <div id="checkoutStoreField" class="field hidden"><label>Choose a store</label><select id="checkoutStoreSelect"><option value="">Loading stores…</option></select></div>
+        <div class="field"><label>Payment method</label>
+          <select id="payMethod"><option>UPI</option><option>Credit / Debit Card</option><option>Net Banking</option><option>Cash on Delivery</option></select>
+        </div>
+        ${state.profile.wallet>0 ? `
+        <div class="wallet-checkout-row">
+          <label class="check-toggle-label">
+            <input type="checkbox" id="useWalletToggle" onchange="updateCheckoutTotal(${total},${deliveryFee})">
+            Use Tabiyat Wallet balance (${fmt(state.profile.wallet)} available)
+          </label>
+        </div>` : ''}
+        <div class="summary-row" id="checkoutDeliveryFeeLine"><span>Delivery fee</span><span>${deliveryFee===0?'FREE':fmt(deliveryFee)}</span></div>
+        <div class="summary-row" id="checkoutWalletLine" style="display:none;color:var(--success);"><span>Wallet redeemed</span><span>−${fmt(walletUsable)}</span></div>
+        <div class="summary-row total"><span>Payable now</span><span id="checkoutPayableAmount">${fmt(total)}</span></div>
+        <div class="error-msg" id="checkoutError" style="color:var(--rx);font-size:12.5px;margin-bottom:8px;"></div>
+        <button class="btn primary" onclick="placeOrder(${total},${deliveryFee})">Place order</button>
+      </div>
+    </div>`);
+  loadStoreOptionsForCheckout();
+}
+async function loadStoreOptionsForCheckout(){
+  try{
+    const stores = await apiCall('/api/stores?lat=21.9624&lng=70.8029');
+    const sel = $('#checkoutStoreSelect');
+    if(sel) sel.innerHTML = stores.map(s=>`<option value="${s.id}">${s.name} (${s.distanceKm} km)</option>`).join('');
+  }catch(e){ /* store field just stays on its loading placeholder */ }
+}
+function setCheckoutMode(mode, total, deliveryFee){
+  const isPickup = mode==='pickup';
+  $('#modeDelivery').classList.toggle('active', !isPickup);
+  $('#modePickup').classList.toggle('active', isPickup);
+  $('#checkoutAddressField').classList.toggle('hidden', isPickup);
+  $('#checkoutStoreField').classList.toggle('hidden', !isPickup);
+  $('#checkoutDeliveryFeeLine').style.display = isPickup ? 'none' : 'flex';
+  updateCheckoutTotal(total, deliveryFee);
+}
+function updateCheckoutTotal(total, deliveryFee){
+  const isPickup = $('#modePickup').classList.contains('active');
+  const baseTotal = isPickup ? total - deliveryFee : total;
+  const useWallet = $('#useWalletToggle') ? $('#useWalletToggle').checked : false;
+  const walletUsable = Math.min(state.profile.wallet, baseTotal);
+  const payable = useWallet ? baseTotal - walletUsable : baseTotal;
+  $('#checkoutWalletLine').style.display = useWallet ? 'flex' : 'none';
+  $('#checkoutWalletLine span:last-child').textContent = '−'+fmt(walletUsable);
+  $('#checkoutPayableAmount').textContent = fmt(payable);
+}
+async function placeOrder(total, deliveryFee){
+  const isPickup = $('#modePickup').classList.contains('active');
+  const paymentMethod = $('#payMethod').value;
+  const useWallet = $('#useWalletToggle') ? $('#useWalletToggle').checked : false;
+  const errEl = $('#checkoutError');
+  errEl.textContent = '';
+
+  const payload = {paymentMethod, couponCode:appliedCoupon||undefined, useWallet};
+  if(isPickup){
+    const storeId = $('#checkoutStoreSelect').value;
+    if(!storeId){ errEl.textContent = 'Please choose a store.'; return; }
+    payload.deliveryMode = 'pickup';
+    payload.storeId = Number(storeId);
+  } else {
+    const addr = $('#checkoutAddr').value.trim();
+    if(!addr){ errEl.textContent = 'Please enter a delivery address.'; return; }
+    payload.address = addr;
+  }
+
+  try{
+    const order = await apiCall('/api/orders/checkout', {method:'POST', body: JSON.stringify(payload)});
+    closeModal();
+    state.cart = {}; appliedCoupon = null; updateCartBadge();
+    await refreshProfile(); // wallet balance changed (redeemed and/or cashback earned)
+    const cashbackMsg = order.cashbackEarned>0 ? ` You earned ${fmt(order.cashbackEarned)} cashback!` : '';
+    toast('Order placed successfully!'+cashbackMsg);
+    goPage('orders');
+    if(order.deliveryMode!=='pickup') simulateProgress(order.id, order.type);
+  }catch(e){
+    if(e.code==='PRESCRIPTION_REQUIRED'){ closeModal(); toast(e.message); openUploadRx(); }
+    else errEl.textContent = e.message;
+  }
+}
+
+/* Simulate the *untracked* stages progressing for demo realism (e.g. Placed→Packed,
+   or Processing→Report Ready). The leg that has a live GPS trip (med: Shipped→Delivered,
+   lab: Booked→Sample Collected) is intentionally NOT auto-advanced here — it's driven
+   purely by the tracking trip's own elapsed time (see GET /:code/tracking), so the map
+   and the coarse status can never disagree or "teleport". A real deployment would drive
+   all of this from warehouse/lab/courier systems or the admin dashboard instead. */
+function simulateProgress(orderCode, type){
+  // how many of this timer's ticks are safe to fire before reaching the tracked leg
+  const maxTicks = type==='med' ? 2 : type==='lab' ? 0 : 3;
+  if(maxTicks<=0) return;
+  let tick = 0;
+  const interval = setInterval(async ()=>{
+    tick++;
+    try{
+      await apiCall(`/api/orders/${orderCode}/advance`, {method:'POST'});
+      if($('#page-orders').classList.contains('active')) renderOrders();
+    }catch(e){ /* ignore — order may have reached its final stage */ }
+    if(tick>=maxTicks) clearInterval(interval);
+  }, 6000);
+}
+
+/* ---------------- ORDERS PAGE ---------------- */
+async function renderOrders(){
+  if(!TOKEN){
+    $('#ordersContent').innerHTML = `<div class="empty-state"><div class="ic">📦</div>Please login to see your orders.<br><button class="btn primary sm" style="margin-top:14px;" onclick="goPage('profile')">Login</button></div>`;
+    return;
+  }
+  try{ state.orders = await apiCall('/api/orders'); }catch(e){ toast(e.message); return; }
+  if(!state.orders.length){
+    $('#ordersContent').innerHTML = `<div class="empty-state"><div class="ic">📦</div>No orders yet. Start by ordering medicines, booking a lab test, or consulting a doctor.</div>`;
+    return;
+  }
+  $('#ordersContent').innerHTML = state.orders.map(o=>{
+    const labels = o.stages;
+    const stateBadge = o.orderState==='cancelled' ? `<span class="status-pill" style="background:var(--rx-bg);color:var(--rx);">Cancelled</span>`
+      : o.orderState==='return_requested' ? `<span class="status-pill" style="background:#FFF3DD;color:var(--accent-dark);">Return requested</span>`
+      : o.orderState==='returned' ? `<span class="status-pill" style="background:var(--success-bg);color:var(--success);">Returned & refunded</span>`
+      : o.orderState==='return_rejected' ? `<span class="status-pill" style="background:var(--rx-bg);color:var(--rx);">Return rejected</span>`
+      : `<span class="status-pill">${o.statusLabel}</span>`;
+    return `
+    <div class="order-card">
+      <div class="order-top">
+        <div>
+          <div style="font-weight:700;font-size:14.5px;">${o.title}</div>
+          <div class="order-id">${o.id} · ${o.createdAt}</div>
+        </div>
+        <div style="text-align:right;">
+          ${stateBadge}
+          <div style="font-family:var(--font-mono);font-weight:700;margin-top:6px;">${fmt(o.amount)}</div>
+        </div>
+      </div>
+      ${o.orderState==='active' ? `
+      <div class="progress-track">
+        ${labels.map((l,i)=>`<div class="progress-step ${i<=o.status?'done':''}">${i>0?'<div class=\"progress-line\"></div>':''}<div class="pdot"></div>${l}</div>`).join('')}
+      </div>` : ''}
+      ${o.orderState==='cancelled' ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Reason: ${o.cancelReason||'—'} · Refunded ${fmt(o.refundAmount)} to wallet</div>` : ''}
+      ${o.orderState==='return_requested' ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Reason: ${o.returnReason||'—'} · Awaiting approval</div>` : ''}
+      ${o.orderState==='returned' ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Refunded ${fmt(o.refundAmount)} to wallet</div>` : ''}
+      ${o.orderState==='return_rejected' ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Your return request wasn't approved. Contact support if you think this is a mistake.</div>` : ''}
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">${o.meta||''}</div>
+      ${((o.type==='med' && o.deliveryMode!=='pickup')||o.type==='lab') && o.orderState==='active' && o.status < o.stages.length-1 ? `<button class="btn outline sm track-live-btn" onclick="openTracking('${o.id}')">📍 Track live</button>` : ''}
+      ${o.type==='consult' && o.orderState==='active' && o.status < o.stages.length-1 ? `<button class="btn primary sm track-live-btn" onclick="joinVideoCall('${o.id}','${o.title.replace(/'/g,"\\'")}')">🎥 Join video call</button>` : ''}
+      ${o.type==='med' && o.orderState==='active' ? `<button class="btn outline sm track-live-btn" onclick="reorderPastOrder('${o.id}')">🔁 Reorder</button>` : ''}
+      ${o.canCancel ? `<button class="btn outline sm track-live-btn" onclick="openCancelOrder('${o.id}')">✕ Cancel order</button>` : ''}
+      ${o.canReturn ? `<button class="btn outline sm track-live-btn" onclick="openReturnOrder('${o.id}')">↩ Request return</button>` : ''}
+      ${o.type==='med' ? `<button class="btn ghost sm track-live-btn" onclick="viewInvoice('${o.id}')">🧾 Invoice</button>` : ''}
+    </div>`;
+  }).join('');
+}
+async function reorderPastOrder(orderCode){
+  try{
+    const result = await apiCall(`/api/orders/${orderCode}/reorder`, {method:'POST'});
+    const cart = await apiCall('/api/cart');
+    syncCartFromBackend(cart);
+    if(result.skipped && result.skipped.length){
+      toast(`Added ${result.added} item(s) to cart. ${result.skipped.length} item(s) are no longer available.`);
+    } else {
+      toast(`Added ${result.added} item(s) to cart from this order.`);
+    }
+    goPage('cart');
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------------- CANCEL / RETURN / INVOICE ---------------- */
+function openCancelOrder(orderCode){
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Cancel this order?</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Any amount paid (and wallet balance used) will be refunded to your Tabiyat Wallet.</p>
+        <div class="field"><label>Reason (optional)</label><textarea id="cancelReason" rows="3" placeholder="Let us know why, if you'd like"></textarea></div>
+        <button class="btn danger" onclick="submitCancelOrder('${orderCode}')">Yes, cancel order</button>
+      </div>
+    </div>`);
+}
+async function submitCancelOrder(orderCode){
+  const reason = $('#cancelReason').value.trim() || 'No reason given';
+  try{
+    const r = await apiCall(`/api/orders/${orderCode}/cancel`, {method:'POST', body: JSON.stringify({reason})});
+    closeModal();
+    toast(`Order cancelled. ${fmt(r.refundAmount)} refunded to your wallet.`);
+    renderOrders();
+  }catch(e){ toast(e.message); }
+}
+function openReturnOrder(orderCode){
+  openModal(`
+    <div class="modal-box">
+      <div class="modal-head"><h3>Request a return</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-content">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Our team will review your request. If approved, you'll be refunded to your Tabiyat Wallet.</p>
+        <div class="field"><label>Reason for return</label><textarea id="returnReason" rows="3" placeholder="E.g. wrong item, damaged, expired..."></textarea></div>
+        <div class="error-msg" id="returnError" style="color:var(--rx);font-size:12.5px;margin-bottom:10px;"></div>
+        <button class="btn primary" onclick="submitReturnOrder('${orderCode}')">Submit return request</button>
+      </div>
+    </div>`);
+}
+async function submitReturnOrder(orderCode){
+  const reason = $('#returnReason').value.trim();
+  const errEl = $('#returnError');
+  errEl.textContent = '';
+  if(!reason){ errEl.textContent = 'Please describe the reason for return.'; return; }
+  try{
+    await apiCall(`/api/orders/${orderCode}/return`, {method:'POST', body: JSON.stringify({reason})});
+    closeModal();
+    toast('Return requested. Our team will review it shortly.');
+    renderOrders();
+  }catch(e){ errEl.textContent = e.message; }
+}
+function viewInvoice(orderCode){
+  if(!TOKEN){ toast('Please login first'); return; }
+  window.open(`/api/orders/${orderCode}/invoice?token=${encodeURIComponent(TOKEN)}`, '_blank');
+}
+
+/* ---------------- LIVE TRACKING (Zomato-style) ---------------- */
+let trackingInterval = null;
+let trackingOrderCode = null;
+
+function closeTracking(){
+  if(trackingInterval){ clearInterval(trackingInterval); trackingInterval=null; }
+  trackingOrderCode = null;
+  closeModal();
+}
+
+async function openTracking(orderCode){
+  trackingOrderCode = orderCode;
+  openModal(`
+    <div class="modal-box tracking-box">
+      <div class="modal-head"><h3>Live tracking</h3><button class="modal-close" onclick="closeTracking()">✕</button></div>
+      <div class="modal-content" id="trackingContent">
+        <p style="font-size:13px;color:var(--muted);">Loading…</p>
+      </div>
+    </div>`);
+  await pollTracking();
+  trackingInterval = setInterval(pollTracking, 4000);
+}
+
+function projectLatLng(lat, lng, bounds, w, h, pad){
+  const spanLat = Math.max(bounds.maxLat-bounds.minLat, 0.0005);
+  const spanLng = Math.max(bounds.maxLng-bounds.minLng, 0.0005);
+  const x = pad + ((lng-bounds.minLng)/spanLng) * (w-2*pad);
+  const y = pad + ((bounds.maxLat-lat)/spanLat) * (h-2*pad);
+  return {x,y};
+}
+
+function renderTrackingSVG(t){
+  const W=560, H=300, PAD=85;
+  const bounds = {
+    minLat: Math.min(t.origin.lat, t.destination.lat),
+    maxLat: Math.max(t.origin.lat, t.destination.lat),
+    minLng: Math.min(t.origin.lng, t.destination.lng),
+    maxLng: Math.max(t.origin.lng, t.destination.lng),
+  };
+  const o = projectLatLng(t.origin.lat, t.origin.lng, bounds, W, H, PAD);
+  const d = projectLatLng(t.destination.lat, t.destination.lng, bounds, W, H, PAD);
+  const cur = projectLatLng(t.current.lat, t.current.lng, bounds, W, H, PAD);
+  // perpendicular control point for a road-like curve, direction matches backend's "bow"
+  const mx=(o.x+d.x)/2, my=(o.y+d.y)/2;
+  const dx=d.x-o.x, dy=d.y-o.y;
+  const bowPx = (t.bow||0.1) * Math.hypot(dx,dy) * 0.6;
+  const cx = mx - dy*bowPx/Math.max(1,Math.hypot(dx,dy));
+  const cy = my + dx*bowPx/Math.max(1,Math.hypot(dx,dy));
+  const tt = t.progressPct/100;
+  // point along the same quadratic bezier at parameter tt, for the route-done/todo split
+  const bez = (p)=>({
+    x:(1-p)*(1-p)*o.x + 2*(1-p)*p*cx + p*p*d.x,
+    y:(1-p)*(1-p)*o.y + 2*(1-p)*p*cy + p*p*d.y,
+  });
+  let donePath = `M ${o.x},${o.y} Q ${cx},${cy} ${d.x},${d.y}`; // full curve; we draw "done" as same curve, "todo" dashed on top from current point
+  let gridLines = '';
+  for(let gx=PAD; gx<=W-PAD; gx+=40) gridLines += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"></line>`;
+  for(let gy=0; gy<=H; gy+=40) gridLines += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"></line>`;
+
+  return `
+  <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <g class="tmap-grid">${gridLines}</g>
+    <path class="tmap-route-todo" d="${donePath}"></path>
+    <path class="tmap-route-done" d="M ${o.x},${o.y} Q ${cx},${cy} ${cur.x},${cur.y}"></path>
+    <g transform="translate(${o.x},${o.y})"><text class="tmap-pin-emoji" y="-2">🏬</text><text class="tmap-pin-label" y="16" text-anchor="middle">${t.originLabel}</text></g>
+    <g transform="translate(${d.x},${d.y})"><text class="tmap-pin-emoji" y="-2">🏠</text><text class="tmap-pin-label" y="16" text-anchor="middle">${t.destLabel}</text></g>
+    <g class="tmap-marker-group" transform="translate(${cur.x},${cur.y})">
+      <circle class="tmap-pulse" r="10"></circle>
+      <text class="tmap-agent-emoji" y="-2">${t.agent.emoji}</text>
+    </g>
+  </svg>`;
+}
+
+async function pollTracking(){
+  if(!trackingOrderCode) return;
+  let t;
+  try{ t = await apiCall(`/api/orders/${trackingOrderCode}/tracking`); }
+  catch(e){ return; }
+  const el = $('#trackingContent');
+  if(!el) { closeTracking(); return; }
+
+  if(!t.available){
+    el.innerHTML = `<p style="font-size:13px;color:var(--muted);">Live tracking isn't available for this order.</p>`;
+    clearInterval(trackingInterval); trackingInterval=null;
+    return;
+  }
+  if(t.phase==='not_started'){
+    el.innerHTML = `
+      <div class="tracking-agent-row">
+        <div class="tracking-agent-avatar">${t.agent.emoji}</div>
+        <div class="tracking-agent-info"><b>${t.agent.name}</b><div class="meta">${t.agent.vehicle}</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">Your order is being prepared at ${t.originLabel}. Live tracking will start as soon as ${t.agent.name.split(' ')[0]} sets out — about ${t.distanceKm} km away.</p>`;
+    return;
+  }
+
+  const arrived = t.phase==='arrived';
+  el.innerHTML = `
+    <div class="tracking-map-wrap">${renderTrackingSVG(t)}</div>
+    <div class="tracking-agent-row">
+      <div class="tracking-agent-avatar">${t.agent.emoji}</div>
+      <div class="tracking-agent-info"><b>${t.agent.name}</b><div class="meta">${t.agent.vehicle}</div></div>
+      <a class="btn ghost sm" href="tel:${t.agent.phone.replace(/\s/g,'')}">📞 Call</a>
+    </div>
+    <div class="tracking-eta-row">
+      <span class="big">${arrived? 'Arrived' : t.etaMinutes+' min'}</span>
+      <span class="sub">${arrived? `at ${t.destLabel}` : `· ${t.distanceKm} km away`}</span>
+    </div>
+    <div class="tracking-progress-bar"><div class="tracking-progress-fill" style="width:${t.progressPct}%;"></div></div>
+    <div class="tracking-status-line">${arrived? `${t.agent.name.split(' ')[0]} has arrived at ${t.destLabel}.` : `${t.agent.name.split(' ')[0]} is on the way from ${t.originLabel}.`}</div>`;
+
+  if(arrived){ clearInterval(trackingInterval); trackingInterval=null; }
+}
+
+/* ---------------- VIDEO CALL (real WebRTC, peer-to-peer) ----------------
+   How this works: the two browsers (patient here, doctor in the admin
+   dashboard) exchange a small amount of connection-setup text (an SDP
+   offer/answer plus ICE candidates) through this app's own backend at
+   /api/calls/:code/signal \u2014 that's "signaling". Once that handshake
+   completes, audio/video flows directly between the two browsers (or via
+   Google's free public STUN server when a direct path needs NAT traversal)
+   \u2014 the Tabiyat server itself never touches the actual call media. */
+const ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
+
+var callState = null; // { pc, localStream, orderCode, since, pollTimer, role }
+
+function callSignalEndpoint(code){ return `/api/calls/${code}/signal`; }
+
+async function sendCallSignal(code, type, payload){
+  try{ await apiCall(callSignalEndpoint(code), {method:'POST', body: JSON.stringify({type, payload})}); }
+  catch(e){ /* best-effort \u2014 polling will retry the overall handshake state */ }
+}
+
+async function pollCallSignals(){
+  if(!callState) return;
+  try{
+    const res = await apiCall(`${callSignalEndpoint(callState.orderCode)}?since=${callState.since}`);
+    callState.since = res.serverTime;
+    for(const msg of res.messages){
+      if(!callState) return; // call may have ended mid-await
+      if(msg.type==='offer'){
+        await callState.pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+        const answer = await callState.pc.createAnswer();
+        await callState.pc.setLocalDescription(answer);
+        sendCallSignal(callState.orderCode, 'answer', answer);
+      } else if(msg.type==='answer'){
+        if(callState.pc.signalingState !== 'stable'){
+          await callState.pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+        }
+      } else if(msg.type==='ice-candidate' && msg.payload){
+        try{ await callState.pc.addIceCandidate(new RTCIceCandidate(msg.payload)); }catch(e){}
+      } else if(msg.type==='hangup'){
+        endVideoCall(true);
+      }
+    }
+  }catch(e){ /* network hiccup \u2014 next poll tick will retry */ }
+}
+
+async function joinVideoCall(orderCode, title){
+  if(callState){ toast('A call is already in progress'); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('Video calls need a browser with camera/microphone support');
+    return;
+  }
+
+  renderCallShell(title, true);
+
+  let localStream;
+  try{
+    localStream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+  }catch(e){
+    renderCallPermissionError();
+    return;
+  }
+
+  const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+  callState = { pc, localStream, orderCode, since: 0, pollTimer: null, role:'customer', camOn:true, micOn:true };
+
+  localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+  const localVideoEl = document.getElementById('callLocalVideo');
+  if(localVideoEl) localVideoEl.srcObject = localStream;
+
+  pc.onicecandidate = (e)=>{ if(e.candidate) sendCallSignal(orderCode, 'ice-candidate', e.candidate); };
+  pc.ontrack = (e)=>{
+    const remoteVideoEl = document.getElementById('callRemoteVideo');
+    if(remoteVideoEl && remoteVideoEl.srcObject !== e.streams[0]){
+      remoteVideoEl.srcObject = e.streams[0];
+      setCallStatus('Connected');
+      document.getElementById('callWaiting')?.remove();
+    }
+  };
+  pc.onconnectionstatechange = ()=>{
+    if(!callState) return;
+    if(pc.connectionState==='disconnected' || pc.connectionState==='failed'){ setCallStatus('Connection lost'); }
+  };
+
+  // Patient is always the offer-initiator; the doctor side (admin dashboard)
+  // waits for an offer and answers it \u2014 see admin/index.html's matching logic.
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  sendCallSignal(orderCode, 'offer', offer);
+
+  callState.pollTimer = setInterval(pollCallSignals, 1200);
+}
+
+function renderCallShell(title, waitingForDoctor){
+  document.getElementById('callRoot').innerHTML = `
+    <div class="call-overlay">
+      <div class="call-stage">
+        <video id="callRemoteVideo" class="call-remote-video" autoplay playsinline></video>
+        <div class="call-status-banner">
+          <div><div class="who">${title}</div><div class="state" id="callStatusText">${waitingForDoctor? 'Calling\u2026' : 'Connecting\u2026'}</div></div>
+        </div>
+        ${waitingForDoctor ? `
+        <div class="call-waiting" id="callWaiting">
+          <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+            <div class="pulse-ring"></div>
+            <div class="avatar">\u{1FA7A}</div>
+          </div>
+          <div>Waiting for the doctor to join\u2026</div>
+        </div>` : ''}
+        <video id="callLocalVideo" class="call-local-video" autoplay playsinline muted></video>
+      </div>
+      <div class="call-controls">
+        <button class="call-btn" id="callMicBtn" onclick="toggleCallMic()">\u{1F3A4}</button>
+        <button class="call-btn" id="callCamBtn" onclick="toggleCallCam()">\u{1F4F9}</button>
+        <button class="call-btn end" onclick="endVideoCall()">\u260E\uFE0F</button>
+      </div>
+    </div>`;
+}
+function renderCallPermissionError(){
+  document.getElementById('callRoot').innerHTML = `
+    <div class="call-overlay">
+      <div class="call-stage">
+        <div class="call-permission-error">
+          <div style="font-size:40px;">\u{1F6AB}</div>
+          <div style="font-weight:700;">Camera/microphone access is needed for video calls</div>
+          <div style="font-size:13px;opacity:.8;max-width:340px;">Please allow camera and microphone permissions for this site in your browser settings, then try again.</div>
+          <button class="btn primary sm" style="margin-top:10px;" onclick="document.getElementById('callRoot').innerHTML=''">Close</button>
+        </div>
+      </div>
+    </div>`;
+}
+function setCallStatus(text){
+  const el = document.getElementById('callStatusText');
+  if(el) el.textContent = text;
+}
+function toggleCallMic(){
+  if(!callState) return;
+  callState.micOn = !callState.micOn;
+  callState.localStream.getAudioTracks().forEach(t=>t.enabled = callState.micOn);
+  document.getElementById('callMicBtn').classList.toggle('off', !callState.micOn);
+}
+function toggleCallCam(){
+  if(!callState) return;
+  callState.camOn = !callState.camOn;
+  callState.localStream.getVideoTracks().forEach(t=>t.enabled = callState.camOn);
+  document.getElementById('callCamBtn').classList.toggle('off', !callState.camOn);
+}
+function endVideoCall(remoteInitiated){
+  if(!callState) return;
+  if(!remoteInitiated) sendCallSignal(callState.orderCode, 'hangup', {});
+  clearInterval(callState.pollTimer);
+  callState.localStream.getTracks().forEach(t=>t.stop());
+  callState.pc.close();
+  callState = null;
+  document.getElementById('callRoot').innerHTML = '';
+  toast(remoteInitiated ? 'The doctor ended the call' : 'Call ended');
+}
+
+/* ---------------- PROFILE PAGE ---------------- */
+let profileTab = 'overview';
+let loginPhase = 'phone'; // 'phone' | 'otp'
+let pendingPhone = '';
+let devOtpHint = '';
+function renderProfile(){
+  if(!state.profile.loggedIn){
+    if(loginPhase==='phone'){
+      $('#profileContent').innerHTML = `
+        <div style="max-width:380px;margin:40px auto;text-align:center;">
+          <div style="font-size:40px;">👤</div>
+          <h2 style="font-family:var(--font-display);">Login to Tabiyat</h2>
+          <div class="field"><input id="loginPhone" placeholder="10-digit mobile number" maxlength="10"></div>
+          <button class="btn primary" onclick="sendOtp()">Send OTP</button>
+        </div>`;
+    } else {
+      $('#profileContent').innerHTML = `
+        <div style="max-width:380px;margin:40px auto;text-align:center;">
+          <div style="font-size:40px;">🔐</div>
+          <h2 style="font-family:var(--font-display);">Enter OTP</h2>
+          <p style="font-size:12.5px;color:var(--muted);">Sent to ${pendingPhone}</p>
+          <div class="field"><input id="loginOtp" placeholder="6-digit OTP" maxlength="6"></div>
+          <div class="field"><input id="loginName" placeholder="Your full name (first time only)"></div>
+          <button class="btn primary" onclick="verifyOtpAndLogin()">Verify &amp; continue</button>
+          <button class="btn ghost sm" style="margin-top:8px;" onclick="loginPhase='phone';renderProfile();">← Change number</button>
+          ${devOtpHint ? `<p style="font-size:11.5px;color:var(--accent-dark);margin-top:10px;">${devOtpHint} (shown because the server has DEV_MODE=true)</p>` : ''}
+        </div>`;
+    }
+    return;
+  }
+  $('#profileContent').innerHTML = `
+    <div class="profile-grid">
+      <div class="profile-side">
+        <div class="profile-avatar">${state.profile.name.charAt(0).toUpperCase()||'T'}</div>
+        <div style="font-weight:700;">${state.profile.name}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">${state.profile.phone}</div>
+        <a class="side-link ${profileTab==='overview'?'active':''}" onclick="setProfileTab('overview')">Overview</a>
+        <a class="side-link ${profileTab==='wallet'?'active':''}" onclick="setProfileTab('wallet')">Tabiyat Wallet</a>
+        <a class="side-link ${profileTab==='records'?'active':''}" onclick="setProfileTab('records')">Health Records</a>
+        <a class="side-link ${profileTab==='addresses'?'active':''}" onclick="setProfileTab('addresses')">Saved Addresses</a>
+        <a class="side-link ${profileTab==='family'?'active':''}" onclick="setProfileTab('family')">Family Members</a>
+        <a class="side-link ${profileTab==='rx'?'active':''}" onclick="setProfileTab('rx')">My Prescriptions</a>
+        <a class="side-link ${profileTab==='reminders'?'active':''}" onclick="setProfileTab('reminders')">Refill Reminders</a>
+        <a class="side-link" onclick="openSuggestionBox()">💡 Suggest a Drug / Idea</a>
+        <a class="side-link" onclick="doLogout()">Logout</a>
+      </div>
+      <div>${renderProfileTab()}</div>
+    </div>`;
+}
+function setProfileTab(t){
+  profileTab=t;
+  if(t==='rx') refreshPrescriptions().then(renderProfile);
+  if(t==='reminders') refreshReminders().then(renderProfile);
+  if(t==='wallet') refreshWallet().then(renderProfile);
+  if(t==='records') refreshHealthRecords().then(renderProfile);
+  renderProfile();
+}
+let remindersCache = [];
+let walletCache = {balance:0, transactions:[]};
+let healthRecordsCache = [];
+async function refreshWallet(){
+  try{ walletCache = await apiCall('/api/profile/wallet'); }catch(e){ toast(e.message); }
+}
+async function refreshHealthRecords(){
+  try{ healthRecordsCache = await apiCall('/api/health-records'); }catch(e){ toast(e.message); }
+}
+async function refreshReminders(){
+  remindersCache = await loadReminders();
+}
+function renderProfileTab(){
+  if(profileTab==='overview'){
+    return `
+      <div class="wallet-card"><div style="font-size:12px;opacity:.8;">Tabiyat Wallet balance</div><div class="amt">${fmt(state.profile.wallet)}</div></div>
+      <div class="addr-card">${state.profile.plus? '⭐ You are a Tabiyat Plus member — enjoying 5% extra off on every order.' : 'You are not a Tabiyat Plus member yet.'} ${!state.profile.plus?`<button class="btn accent sm" style="margin-top:8px;" onclick="togglePlus()">Join Plus — ₹199/yr</button>`:''}</div>
+      <div class="section-head" style="margin-top:24px;"><h2 style="font-size:17px;">Recent orders</h2></div>
+      ${state.orders.slice(0,3).map(o=>`<div class="rx-row"><b>${o.title}</b><div style="font-size:12px;color:var(--muted);">${o.createdAt} · ${fmt(o.amount)}</div></div>`).join('') || '<div class="rx-row">No orders yet.</div>'}
+    `;
+  }
+  if(profileTab==='addresses'){
+    return `
+      <div class="section-head"><h2 style="font-size:17px;">Saved addresses</h2></div>
+      ${state.profile.addresses.map((a)=>`<div class="addr-card">${a.line} <button class="btn outline sm" style="float:right;" onclick="removeAddress(${a.id})">Remove</button></div>`).join('') || '<div class="addr-card">No saved addresses.</div>'}
+      <div class="field" style="margin-top:14px;"><input id="newAddr" placeholder="Add a new address"></div>
+      <button class="btn primary sm" onclick="addAddress()">Save address</button>
+    `;
+  }
+  if(profileTab==='family'){
+    return `
+      <div class="section-head"><h2 style="font-size:17px;">Family members</h2></div>
+      ${state.profile.family.map((f)=>`<div class="fam-card">${f.name} · ${f.relation}, ${f.age} yrs <button class="btn outline sm" style="float:right;" onclick="removeFamily(${f.id})">Remove</button></div>`).join('') || '<div class="fam-card">No family members added.</div>'}
+      <div class="field-row" style="margin-top:14px;">
+        <div class="field"><input id="famName" placeholder="Name"></div>
+        <div class="field"><input id="famRelation" placeholder="Relation"></div>
+        <div class="field"><input id="famAge" placeholder="Age" type="number"></div>
+      </div>
+      <button class="btn primary sm" onclick="addFamily()">Add member</button>
+    `;
+  }
+  if(profileTab==='rx'){
+    return `
+      <div class="section-head"><h2 style="font-size:17px;">My prescriptions</h2><button class="see-all" onclick="openUploadRx()">+ Upload new</button></div>
+      ${state.prescriptions.map(p=>`<div class="rx-row"><b>${p.filename}</b><div style="font-size:12px;color:var(--muted);">Uploaded ${p.created_at} · ${p.status}</div></div>`).join('') || '<div class="rx-row">No prescriptions uploaded yet.</div>'}
+    `;
+  }
+  if(profileTab==='reminders'){
+    return `
+      <div class="section-head"><h2 style="font-size:17px;">Refill reminders</h2><button class="see-all" onclick="openReminderForm('','')">+ Add reminder</button></div>
+      <p style="font-size:13px;color:var(--muted);">Tabiyat will notify you here in the app when a reminder is due, as long as the app is open in a tab.</p>
+      ${remindersCache.map(r=>`
+        <div class="reminder-row">
+          <div class="info">
+            <b>${r.medicineName}</b>
+            <div class="meta">${r.dosage? r.dosage+' · ' : ''}${FREQ_LABELS[r.frequency]||r.frequency}</div>
+          </div>
+          <div class="reminder-toggle">
+            <span class="reminder-time-badge">${r.timeOfDay}</span>
+            <label class="switch">
+              <input type="checkbox" ${r.active?'checked':''} onchange="toggleReminderActive(${r.id}, this.checked)">
+              <span class="slider"></span>
+            </label>
+            <button class="btn outline sm" onclick="deleteReminder(${r.id})">✕</button>
+          </div>
+        </div>`).join('') || '<div class="rx-row">No reminders set yet. Add one from here, or from any medicine detail page.</div>'}
+    `;
+  }
+  if(profileTab==='wallet'){
+    const typeLabel = {cashback:'Cashback earned', redeemed:'Redeemed at checkout', admin_adjustment:'Adjustment'};
+    return `
+      <div class="wallet-card"><div style="font-size:12px;opacity:.8;">Tabiyat Wallet balance</div><div class="amt">${fmt(walletCache.balance)}</div></div>
+      <p style="font-size:12.5px;color:var(--muted);">Earn 2% cashback on every medicine order, and use your balance at checkout on your next order.</p>
+      <div class="section-head" style="margin-top:20px;"><h2 style="font-size:16px;">Transaction history</h2></div>
+      ${walletCache.transactions.map(t=>`
+        <div class="reminder-row">
+          <div class="info">
+            <b>${typeLabel[t.type]||t.type}</b>
+            <div class="meta">${t.orderCode? 'Order '+t.orderCode+' · ':''}${t.createdAt}</div>
+          </div>
+          <div style="font-weight:700;font-family:var(--font-mono);color:${t.amount>=0?'var(--success)':'var(--rx)'};">${t.amount>=0?'+':''}${fmt(t.amount)}</div>
+        </div>`).join('') || '<div class="rx-row">No wallet activity yet.</div>'}
+    `;
+  }
+  if(profileTab==='records'){
+    const catIcons = {prescription:'💊', lab_report:'🧪', insurance:'🛡️', other:'📄'};
+    const catLabels = {prescription:'Prescription', lab_report:'Lab report', insurance:'Insurance', other:'Other'};
+    return `
+      <div class="section-head"><h2 style="font-size:17px;">Health records</h2><button class="see-all" onclick="openHealthRecordUpload()">+ Upload</button></div>
+      <p style="font-size:13px;color:var(--muted);">Keep past prescriptions, lab reports, insurance cards, and other health documents in one place.</p>
+      ${healthRecordsCache.map(r=>`
+        <div class="reminder-row">
+          <div class="info">
+            <b>${catIcons[r.category]||'📄'} ${r.title}</b>
+            <div class="meta">${catLabels[r.category]||'Other'} · ${r.createdAt}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn outline sm" onclick="downloadHealthRecord(${r.id},'${r.filename.replace(/'/g,"\\'")}')">Download</button>
+            <button class="btn outline sm" onclick="deleteHealthRecord(${r.id})">✕</button>
+          </div>
+        </div>`).join('') || '<div class="rx-row">No health records uploaded yet.</div>'}
+    `;
+  }
+}
+async function sendOtp(){
+  const phone = $('#loginPhone').value.trim();
+  if(!/^\d{10}$/.test(phone)){ toast('Enter a valid 10-digit mobile number'); return; }
+  try{
+    const data = await apiCall('/api/auth/request-otp', {method:'POST', body: JSON.stringify({phone})});
+    pendingPhone = phone;
+    devOtpHint = data.devOtp ? `Dev OTP: ${data.devOtp}` : '';
+    loginPhase = 'otp';
+    renderProfile();
+    toast('OTP sent');
+  }catch(e){ toast(e.message); }
+}
+async function verifyOtpAndLogin(){
+  const code = $('#loginOtp').value.trim();
+  const name = $('#loginName').value.trim() || 'Tabiyat User';
+  if(!code){ toast('Enter the OTP'); return; }
+  try{
+    const data = await apiCall('/api/auth/verify-otp', {method:'POST', body: JSON.stringify({phone:pendingPhone, code, name})});
+    TOKEN = data.token;
+    try{ localStorage.setItem('tabiyat_token', TOKEN); }catch(e){}
+    loginPhase = 'phone';
+    await afterLogin();
+    toast('Logged in successfully');
+  }catch(e){ toast(e.message); }
+}
+async function afterLogin(){
+  state.profile.loggedIn = true;
+  await refreshProfile();
+  await refreshPrescriptions();
+  try{ syncCartFromBackend(await apiCall('/api/cart')); }catch(e){}
+  $('#acctLabel').textContent = state.profile.name.split(' ')[0];
+  if(state.profile.plus) $('#plusBtn').textContent = 'Plus Member ✓';
+  renderProfile(); renderCart();
+  startReminderPolling();
+}
+async function refreshProfile(){
+  const p = await apiCall('/api/profile');
+  state.profile.name = p.name; state.profile.phone = p.phone; state.profile.plus = p.plus;
+  state.profile.wallet = p.walletBalance; state.profile.addresses = p.addresses; state.profile.family = p.family;
+}
+function doLogout(){
+  TOKEN = null;
+  try{ localStorage.removeItem('tabiyat_token'); }catch(e){}
+  state.profile = {loggedIn:false,name:'',phone:'',plus:false,wallet:120,addresses:[],family:[]};
+  state.cart = {}; state.orders = []; state.prescriptions = []; remindersCache = [];
+  updateCartBadge();
+  $('#acctLabel').textContent = 'Login';
+  $('#plusBtn').textContent = 'Join Plus';
+  renderProfile();
+  stopReminderPolling();
+}
+async function addAddress(){
+  const v = $('#newAddr').value.trim();
+  if(!v) return;
+  try{ await apiCall('/api/profile/addresses', {method:'POST', body: JSON.stringify({line:v})}); await refreshProfile(); renderProfile(); }
+  catch(e){ toast(e.message); }
+}
+async function removeAddress(id){
+  try{ await apiCall('/api/profile/addresses/'+id, {method:'DELETE'}); await refreshProfile(); renderProfile(); }
+  catch(e){ toast(e.message); }
+}
+async function addFamily(){
+  const name=$('#famName').value.trim(), relation=$('#famRelation').value.trim(), age=$('#famAge').value.trim();
+  if(!name){ toast('Name is required'); return; }
+  try{ await apiCall('/api/profile/family', {method:'POST', body: JSON.stringify({name,relation,age})}); await refreshProfile(); renderProfile(); }
+  catch(e){ toast(e.message); }
+}
+async function removeFamily(id){
+  try{ await apiCall('/api/profile/family/'+id, {method:'DELETE'}); await refreshProfile(); renderProfile(); }
+  catch(e){ toast(e.message); }
+}
+async function togglePlus(){
+  if(!TOKEN){ toast('Please login first'); goPage('profile'); return; }
+  try{
+    const r = await apiCall('/api/profile/plus/toggle', {method:'POST'});
+    state.profile.plus = r.plus;
+    $('#plusBtn').textContent = r.plus ? 'Plus Member ✓' : 'Join Plus';
+    toast(r.plus ? 'Welcome to Tabiyat Plus!' : 'Plus membership removed');
+    renderProfile(); renderCart();
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------------- BLOG ---------------- */
+function renderBlogPage(){
+  $('#blogGrid').innerHTML = ARTICLES.map(a=>`
+    <div class="article-card">
+      <div class="a-top">${a.ic}</div>
+      <div class="a-body"><h3>${a.title}</h3><p>${a.body}</p></div>
+    </div>`).join('');
+}
+renderBlogPage();
+
+/* ---------------- OFFERS ---------------- */
+function renderOffersPage(){
+  $('#offersContent').innerHTML = COUPONS.map(c=>`
+    <div class="coupon-card">
+      <div><div class="code">${c.code}</div><div class="desc">${c.desc}</div></div>
+      <button class="btn ghost sm" onclick="copyCoupon('${c.code}')">Copy code</button>
+    </div>`).join('');
+}
+renderOffersPage();
+function copyCoupon(code){
+  navigator.clipboard?.writeText(code).catch(()=>{});
+  toast(`Coupon ${code} copied`);
+}
+
+/* ---------------- STORE LOCATOR ---------------- */
+let storesCache = [];
+async function loadStoresPage(){
+  $('#storesContent').innerHTML = `<p style="font-size:13px;color:var(--muted);">Loading stores…</p>`;
+  try{
+    storesCache = await apiCall('/api/stores?lat=21.9624&lng=70.8029');
+  }catch(e){
+    $('#storesContent').innerHTML = `<p style="font-size:13px;color:var(--rx);">${e.message}</p>`;
+    return;
+  }
+  $('#storesContent').innerHTML = storesCache.map(s=>`
+    <div class="lab-card" style="margin-bottom:14px;">
+      <div class="perf-strip"></div>
+      <div class="lc-body">
+        <h3>${s.name}</h3>
+        <div class="params">${s.address}</div>
+        <div class="lab-feats">
+          <span>📍 ${s.distanceKm!=null? s.distanceKm+' km away' : s.city}</span>
+          <span>🕐 ${s.hoursText}</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${s.phone||''}</div>
+      </div>
+      <div class="card-foot"><button class="btn primary" onclick="goPage('medicines');toast('Add items to your cart, then choose Pick up from store at checkout to collect from ${s.name.replace(/'/g,"\\'")}')">Shop for pickup here</button></div>
+    </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No stores found.</p>';
+}
+
+/* ---------------- GENERIC SAVINGS HUB ---------------- */
+async function loadSavingsPage(){
+  $('#savingsContent').innerHTML = `<p style="font-size:13px;color:var(--muted);">Loading…</p>`;
+  let rows;
+  try{ rows = await apiCall('/api/generic-savings'); }
+  catch(e){ $('#savingsContent').innerHTML = `<p style="font-size:13px;color:var(--rx);">${e.message}</p>`; return; }
+  if(!rows.length){ $('#savingsContent').innerHTML = '<p style="font-size:13px;color:var(--muted);">No generic alternatives on file yet.</p>'; return; }
+  $('#savingsContent').innerHTML = `
+    <div class="grid">
+      ${rows.map(r=>`
+        <div class="card">
+          <div class="med-emoji" style="cursor:pointer;" onclick="openProductDetail('${r.medicineId}')">💊</div>
+          <div class="card-body">
+            <div class="tag-row"><span class="tag off">${r.savingsPct}% cheaper as generic</span></div>
+            <div class="med-name" style="cursor:pointer;" onclick="openProductDetail('${r.medicineId}')">${r.name}</div>
+            <div class="med-meta">${r.brand||''}</div>
+            <div class="price-row"><span class="now" style="color:var(--success);">${fmt(r.substitutePrice)}</span><span class="mrp">${fmt(r.price)}</span></div>
+            <div class="med-meta">vs generic: <b>${r.substituteName}</b></div>
+          </div>
+          <div class="card-foot"><button class="btn outline" onclick="openProductDetail('${r.medicineId}')">View details</button></div>
+        </div>`).join('')}
+    </div>`;
+}
+
+/* ---------------- SEARCH ---------------- */
+$('#globalSearch').addEventListener('input', e=>{
+  medSearchTerm = e.target.value;
+  if(medSearchTerm){ goPage('medicines'); medCatFilter='all'; renderMedicinesPage(); }
+});
+$('#globalSearch').addEventListener('keydown', e=>{ if(e.key==='Enter'){ goPage('medicines'); renderMedicinesPage(); } });
+
+/* ---------------- LOAD LIVE CATALOG FROM BACKEND ---------------- */
+async function loadCatalog(){
+  try{
+    const [cats, meds, labs, specs, docs, coupons, articles] = await Promise.all([
+      apiCall('/api/categories'), apiCall('/api/medicines'), apiCall('/api/labtests'),
+      apiCall('/api/specialties'), apiCall('/api/doctors'), apiCall('/api/coupons'), apiCall('/api/articles'),
+    ]);
+    const specMap = {}; specs.forEach(s=>{ specMap[s.id]=s.name; });
+    CATEGORIES = cats.map(c=>({id:c.id, name:c.name, ic:c.icon}));
+    MEDICINES = meds.map(m=>({...m, cat:m.category, sub:(m.substitutes&&m.substitutes.length)?m.substitutes:null}));
+    LABTESTS = labs;
+    SPECIALTIES = specs.map(s=>s.name);
+    DOCTORS = docs.map(d=>({id:d.id, name:d.name, spec:specMap[d.specialty]||d.specialty, qual:d.qualification, exp:d.experience, rating:d.rating, consults:d.consults, fee:d.fee, avail:d.available, slot:d.nextSlot, emoji:d.emoji}));
+    COUPONS = coupons.map(c=>({code:c.code, desc:c.description}));
+    ARTICLES = articles.map(a=>({ic:a.icon, title:a.title, body:a.body}));
+
+    renderHomeGrids(); renderMedicinesPage(); renderDoctorsPage(); renderBlogPage(); renderOffersPage();
+  }catch(e){
+    console.warn('Could not load live catalog from backend — using bundled demo data.', e);
+    BACKEND_OK = false;
+  }
+}
+
+/* ---------------- INIT ---------------- */
+async function init(){
+  renderHeroDots();
+  renderHomeGrids();
+  renderMedicinesPage();
+  renderDoctorsPage();
+  updateCartBadge();
+
+  await loadCatalog();
+
+  if(TOKEN){
+    try{ await afterLogin(); }
+    catch(e){ TOKEN=null; try{localStorage.removeItem('tabiyat_token');}catch(_){} }
+  }
+}
+init();
+
+/* ---------------- PWA service worker registration ---------------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('/sw.js').catch(()=>{ /* offline support is best-effort */ });
+  });
+}
+</script>
+</body>
+</html>

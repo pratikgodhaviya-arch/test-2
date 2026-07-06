@@ -1,0 +1,19 @@
+{
+  "name": "Tabiyat \u2014 Medicines, Lab Tests & Doctor Consults",
+  "short_name": "Tabiyat",
+  "description": "Order medicines, book lab tests, and consult doctors online \u2014 with live order tracking.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0F6E5C",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["health", "medical", "shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tabiyat-backend",
+  "version": "1.0.0",
+  "description": "Tabiyat backend API \u2014 medicines, lab tests, doctor consults, orders, payments. Zero external dependencies (Node.js built-ins only, including node:sqlite).",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "dev": "node --watch src/server.js"
+  },
+  "license": "UNLICENSED"
+}
